@@ -67,6 +67,7 @@ export function GiftSetBuilder({
   wrapPriceLabel = "+$1",
   initialOccasion,
   notePlaceholder = "Happy holidays! Save me a square.",
+  showAllBands = false,
 }: {
   config: GiftBuilderConfig;
   wrapPriceLabel?: string;
@@ -75,6 +76,10 @@ export function GiftSetBuilder({
   initialOccasion?: string;
   /** Example message in the empty gift note box. */
   notePlaceholder?: string;
+  /** Skip the "What's the occasion?" step and show every band at once —
+   * for single-occasion pages (limited releases) whose band list mixes a
+   * few seasonal bands with an evergreen one like Black & White Bow. */
+  showAllBands?: boolean;
 }) {
   const { cart, addGiftSet, removeGiftSet } = useCart();
   const hasFlavors = config.flavors.length > 0;
@@ -100,7 +105,8 @@ export function GiftSetBuilder({
   const filled = slots.filter(Boolean).length;
   const remaining = slots.length - filled;
   const band = config.bands.find((b) => b.id === bandId) ?? null;
-  const bandsInCategory = config.bands.filter((b) => b.category === category);
+  const askOccasion = !showAllBands && config.bandCategories.length > 1;
+  const bandsInCategory = showAllBands ? config.bands : config.bands.filter((b) => b.category === category);
   const flavorById = useMemo(() => new Map(config.flavors.map((f) => [f.id, f])), [config.flavors]);
   const countFor = (id: string) => slots.filter((s) => s === id).length;
 
@@ -338,7 +344,7 @@ export function GiftSetBuilder({
         <fieldset className="m-0 border-0 p-0">
           <StepLegend n={++step}>Pick a band</StepLegend>
 
-          {config.bandCategories.length > 1 ? (
+          {askOccasion ? (
             <div className="mb-fluid-sm flex flex-col gap-2">
               <span className="font-sans text-sm font-semibold">What&rsquo;s the occasion?</span>
               <div className="flex flex-wrap gap-2" role="group" aria-label="Occasion">
@@ -357,11 +363,11 @@ export function GiftSetBuilder({
             </div>
           ) : null}
 
-          {category ? (
+          {showAllBands || category ? (
             <div
               className="grid grid-cols-2 gap-3 sm:grid-cols-3"
               role="group"
-              aria-label={`${category} bands`}
+              aria-label={showAllBands ? "Bands" : `${category} bands`}
             >
               {bandsInCategory.map((b) => (
                 <button

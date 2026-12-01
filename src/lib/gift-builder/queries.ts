@@ -440,10 +440,11 @@ const MOCK_BANDS: Array<[string, string]> = [
   ["Thanks a Bunch", "Thank You"],
 ];
 
-/** Limited releases carry their own seasonal bands (one category, so the
- * occasion step is skipped and the bands show straight away). */
+/** Limited releases carry their own seasonal bands, plus the evergreen
+ * Black & White Bow; their page shows them all without an occasion step. */
 const MOCK_SEASONAL_BANDS: Record<string, Array<[string, string]>> = {
   "first-crush-bon-bon-sampler": [
+    ["Black & White Bow", "Any Occasion"],
     ["Be Mine", "Valentine's"],
     ["Crushing On You", "Valentine's"],
     ["Sweet on You", "Valentine's"],

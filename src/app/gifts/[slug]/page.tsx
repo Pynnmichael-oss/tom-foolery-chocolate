@@ -75,6 +75,8 @@ function fromPrice(config: GiftBuilderConfig) {
  *
  * The bands come from the product's own `gift_builder.bands` metafield,
  * so a release gets its seasonal set by listing those band entries there.
+ * All of them show at once (no occasion step), whatever their category,
+ * so an evergreen band like Black & White Bow can sit alongside them.
  *
  * Not linked from the nav, footer, shop grid or sitemap — see
  * LIMITED_RELEASES in lib/gift-builder/sets.ts. 404s until the product
@@ -108,7 +110,7 @@ export default async function LimitedReleasePage(props: PageProps<"/gifts/[slug]
             <ProductDescription product={config} />
           </div>
 
-          <GiftSetBuilder config={config} notePlaceholder={release.notePlaceholder} />
+          <GiftSetBuilder config={config} notePlaceholder={release.notePlaceholder} showAllBands />
         </div>
       </div>
     </main>
