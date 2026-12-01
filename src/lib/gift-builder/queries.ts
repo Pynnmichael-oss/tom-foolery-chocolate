@@ -29,7 +29,11 @@ const GIFT_BUILDER_PRODUCT_QUERY = `#graphql
       title
       handle
       description
+      descriptionHtml
+      seo { title description }
       featuredImage { url altText width height }
+      # Full gallery, for limited-release pages (/gifts/[slug]).
+      images(first: 20) { nodes { url altText width height } }
       options { name optionValues { name } }
       variants(first: 20) {
         nodes {
@@ -167,7 +171,13 @@ export type GiftBuilderConfig = {
   title: string;
   handle: string;
   description: string;
+  /** Rich-text description from the Shopify admin (see ProductDescription). */
+  descriptionHtml: string;
+  /** Shopify "Search engine listing" fields; null when left blank. */
+  seo: { title: string | null; description: string | null };
   image: Image | null;
+  /** Every product photo, in admin order. */
+  images: Image[];
   /** First option = size ("Box Size" / "Count"); second = "Gift Wrap". */
   sizeOptionName: string;
   sizes: string[];
@@ -233,7 +243,10 @@ type RawProduct = {
   title: string;
   handle: string;
   description: string;
+  descriptionHtml: string;
+  seo: { title: string | null; description: string | null } | null;
   featuredImage: Image | null;
+  images: { nodes: Image[] } | null;
   options: { name: string; optionValues: { name: string }[] }[];
   variants: { nodes: GiftBuilderVariant[] };
   bands: { references: { nodes: RawBand[] } | null } | null;
@@ -364,7 +377,10 @@ function toGiftBuilderConfig(p: RawProduct): GiftBuilderConfig | null {
     title: p.title,
     handle: p.handle,
     description: p.description,
+    descriptionHtml: p.descriptionHtml ?? "",
+    seo: { title: p.seo?.title || null, description: p.seo?.description || null },
     image: p.featuredImage,
+    images: p.images?.nodes ?? (p.featuredImage ? [p.featuredImage] : []),
     sizeOptionName: sizeOpt?.name ?? "",
     sizes: sizeOpt?.optionValues.map((v) => v.name) ?? [],
     wrapOptionName: GIFT_WRAP_OPTION,
@@ -424,6 +440,23 @@ const MOCK_BANDS: Array<[string, string]> = [
   ["Thanks a Bunch", "Thank You"],
 ];
 
+/** Limited releases carry their own seasonal bands, plus the evergreen
+ * Black & White Bow; their page shows them all without an occasion step. */
+const MOCK_SEASONAL_BANDS: Record<string, Array<[string, string]>> = {
+  "first-crush-bon-bon-sampler": [
+    ["Black & White Bow", "Any Occasion"],
+    ["Be Mine", "Valentine's"],
+    ["Crushing On You", "Valentine's"],
+    ["Sweet on You", "Valentine's"],
+  ],
+};
+
+/** Mock fixed-content component product for each fixed-content set. */
+const MOCK_FIXED_CONTENTS: Record<string, string> = {
+  [GIFT_SETS.caramels]: "malort-caramels-gift-set",
+  "first-crush-bon-bon-sampler": "first-crush-bon-bons-gift-set",
+};
+
 function mockBandComponent(name: string): { variantId: string | null; sku: string | null } {
   const v = MOCK_GIFT_COMPONENT_PRODUCTS.find((c) => c.handle === "gift-band-gift-set")?.variants.find(
     (x) => x.title === name
@@ -435,7 +468,7 @@ function getMockGiftBuilderConfig(handle: string): GiftBuilderConfig | null {
   const product = MOCK_GIFT_SET_PRODUCTS.find((p) => p.handle === handle);
   if (!product) return null;
   const sizeOptionName = product.variants[0].selectedOptions[0].name;
-  const bands: GiftBand[] = MOCK_BANDS.map(([name, category], i) => ({
+  const bands: GiftBand[] = (MOCK_SEASONAL_BANDS[handle] ?? MOCK_BANDS).map(([name, category], i) => ({
     id: `gid://mock/Metaobject/${i + 1}`,
     handle: name.toLowerCase().replace(/[^a-z]+/g, "-"),
     name,
@@ -458,7 +491,10 @@ function getMockGiftBuilderConfig(handle: string): GiftBuilderConfig | null {
     title: product.title,
     handle: product.handle,
     description: product.description,
+    descriptionHtml: product.descriptionHtml,
+    seo: { title: null, description: null },
     image: product.images[0] ? { ...product.images[0], width: 1000, height: 1000 } : null,
+    images: product.images.map((img) => ({ ...img, width: img.width ?? 1000, height: img.height ?? 1000 })),
     sizeOptionName,
     sizes: [...new Set(product.variants.map((v) => v.selectedOptions[0].value))],
     wrapOptionName: GIFT_WRAP_OPTION,
@@ -484,16 +520,16 @@ function getMockGiftBuilderConfig(handle: string): GiftBuilderConfig | null {
           }))
         : [],
     wrapComponentId: MOCK_GIFT_COMPONENT_PRODUCTS.find((c) => c.handle === "gift-wrap-gift-set")?.variants[0].id ?? null,
-    fixedContents:
-      handle === GIFT_SETS.caramels
-        ? (MOCK_GIFT_COMPONENT_PRODUCTS.find((p) => p.handle === "malort-caramels-gift-set")?.variants ?? []).map((v) => ({
-            variantId: v.id,
-            sku: (v as { sku?: string }).sku ?? null,
-            title: v.title,
-            productTitle: "Malört Caramels (Gift Set)",
-            availableForSale: true,
-            count: parseInt(v.title, 10) || 0,
-          }))
-        : [],
+    fixedContents: (() => {
+      const component = MOCK_GIFT_COMPONENT_PRODUCTS.find((p) => p.handle === MOCK_FIXED_CONTENTS[handle]);
+      return (component?.variants ?? []).map((v) => ({
+        variantId: v.id,
+        sku: (v as { sku?: string }).sku ?? null,
+        title: v.title,
+        productTitle: component!.title,
+        availableForSale: true,
+        count: parseInt(v.title, 10) || 0,
+      }));
+    })(),
   };
 }

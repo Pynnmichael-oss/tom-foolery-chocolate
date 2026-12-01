@@ -1,13 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import Image from "next/image";
+import { useEffect } from "react";
 import { Preheader, Headline } from "@/components/ui/typography";
 import { AddToCartButton } from "./AddToCartButton";
 import { FindAShopNote } from "@/components/stockists/FindAShopNote";
 import { PurchaseOptionsFields } from "./PurchaseOptionsFields";
 import { ProductIngredients } from "./ProductIngredients";
 import { ProductDescription } from "./ProductDescription";
+import { ProductGallery } from "./ProductGallery";
 import { formatMoney } from "@/lib/shopify/format";
 import { useProductPurchaseOptions } from "@/lib/hooks/useProductPurchaseOptions";
 import { trackViewItem } from "@/lib/analytics/ga";
@@ -20,11 +20,8 @@ import type { Product } from "@/lib/shopify/types";
  * FeaturedProductPanel.tsx's single-product collection layout); the
  * selector UI itself is PurchaseOptionsFields (same share). */
 export function ProductDetail({ product }: { product: Product }) {
-  const [activeImageIndex, setActiveImageIndex] = useState(0);
   const options = useProductPurchaseOptions(product);
   const { selectedVariant, selectedSellingPlan, basePrice, price } = options;
-
-  const activeImage = product.images[activeImageIndex];
 
   // Fires once per PDP view (the initial selected variant), not again on
   // every variant/selling-plan change the purchase-options selector makes
@@ -42,59 +39,7 @@ export function ProductDetail({ product }: { product: Product }) {
   return (
     <main id="main-content" className="px-fluid-md py-fluid-xl">
       <div className="mx-auto grid max-w-6xl gap-fluid-xl md:grid-cols-2 md:gap-fluid-2xl">
-        {/* Gallery */}
-        <div className="flex flex-col gap-fluid-sm">
-          <div className="aspect-square overflow-hidden rounded-2xl bg-tf-black/5">
-            {activeImage ? (
-              <Image
-                src={activeImage.url}
-                alt={
-                  activeImage.altText ||
-                  (activeImageIndex === 0
-                    ? product.title
-                    : `${product.title}, photo ${activeImageIndex + 1} of ${product.images.length}`)
-                }
-                width={activeImage.width ?? 1000}
-                height={activeImage.height ?? 1000}
-                className="h-full w-full object-contain"
-                // Matches the gallery column's actual rendered width
-                // (half the max-w-6xl grid at md+, full-bleed below it).
-                // Without this, next/image has no `sizes` to size a
-                // srcset against and falls back to ~1x/2x of the `width`
-                // prop above — Shopify's real (large) image dimension —
-                // requesting the full-resolution original even on mobile.
-                sizes="(min-width: 768px) 50vw, 100vw"
-                priority
-              />
-            ) : (
-              // /70 not /40 — WCAG AA (/40 measures 2.24:1, fails)
-              <div className="flex h-full w-full items-center justify-center text-fg/70">
-                No image available
-              </div>
-            )}
-          </div>
-
-          {product.images.length > 1 && (
-            <div className="flex gap-fluid-xs">
-              {product.images.map((image, i) => (
-                <button
-                  key={image.url + i}
-                  type="button"
-                  onClick={() => setActiveImageIndex(i)}
-                  aria-label={`View image ${i + 1} of ${product.images.length}`}
-                  aria-current={i === activeImageIndex}
-                  className={`h-16 w-16 shrink-0 overflow-hidden rounded-lg transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tf-cinnamon ${
-                    i === activeImageIndex
-                      ? "opacity-100 ring-2 ring-tf-cinnamon"
-                      : "opacity-60 hover:opacity-100"
-                  }`}
-                >
-                  <Image src={image.url} alt="" width={64} height={64} className="h-full w-full object-cover" />
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
+        <ProductGallery images={product.images} title={product.title} />
 
         {/* Details */}
         <div className="flex flex-col gap-fluid-md pb-24 md:pb-0">
