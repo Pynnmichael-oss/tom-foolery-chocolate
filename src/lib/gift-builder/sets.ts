@@ -23,6 +23,37 @@ export function giftSetKeyForHandle(handle: string): GiftSetKey | null {
   return entry ? (entry[0] as GiftSetKey) : null;
 }
 
+/**
+ * Limited releases: gift-set products sold on their own page at
+ * /gifts/[slug] instead of through the /gifts/build switcher. Same
+ * Shopify setup as a gift set (size × "Gift Wrap" variants, plus
+ * `gift_builder.*` metafields for bands, contents, wrap and note length),
+ * but the page also shows the product's photo gallery and full copy.
+ *
+ * Deliberately linked from nowhere (nav, footer, sitemap, shop grid): the
+ * URL is shared directly. `indexable: false` also keeps it out of search
+ * results; flip it to true when the release goes public.
+ */
+export const LIMITED_RELEASES = {
+  "first-crush": {
+    handle: "first-crush-bon-bon-sampler",
+    preheader: "Limited Valentine's Release",
+    notePlaceholder: "Be mine? (Save me one.)",
+    indexable: false,
+  },
+} as const satisfies Record<
+  string,
+  { handle: string; preheader: string; notePlaceholder: string; indexable: boolean }
+>;
+
+export type LimitedReleaseSlug = keyof typeof LIMITED_RELEASES;
+
+/** /gifts/[slug] path for a limited-release product handle, or null. */
+export function limitedReleasePathForHandle(handle: string): string | null {
+  const entry = Object.entries(LIMITED_RELEASES).find(([, r]) => r.handle === handle);
+  return entry ? `/gifts/${entry[0]}` : null;
+}
+
 /** Tags on the $0 "(Gift Set)" component products (and anything else
  * internal). They exist only so a set's contents land on the order with
  * real SKUs, and must never show up on the site as products. */
@@ -34,9 +65,12 @@ export const LISTING_QUERY_FILTER = HIDDEN_PRODUCT_TAGS.map((t) => `-tag:${t}`).
 
 /** True for products that must never appear in listings, collections,
  * the sitemap or as their own product page: the gift set builder products
- * (sold only through /gifts/build) and the hidden-tag component products. */
+ * (sold only through /gifts/build), limited releases (sold only on their
+ * /gifts/[slug] page) and the hidden-tag component products. */
 export function isHiddenFromListings(p: { handle: string; tags?: string[] | null }): boolean {
   if (giftSetKeyForHandle(p.handle)) return true;
+  // Limited releases: sold only on their own (unlinked) /gifts/[slug] page.
+  if (limitedReleasePathForHandle(p.handle)) return true;
   // Sold only through /mischief-society (gift recipients and dates live
   // on that page) — never as a grid card or a plain product page.
   if (p.handle === MISCHIEF_SOCIETY_HANDLE) return true;

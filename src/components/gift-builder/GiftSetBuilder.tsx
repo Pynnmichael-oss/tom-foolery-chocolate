@@ -66,12 +66,15 @@ export function GiftSetBuilder({
   config,
   wrapPriceLabel = "+$1",
   initialOccasion,
+  notePlaceholder = "Happy holidays! Save me a square.",
 }: {
   config: GiftBuilderConfig;
   wrapPriceLabel?: string;
   /** Pre-selects an occasion (e.g. from `?occasion=Holiday` on a homepage
    * link). Ignored unless it matches one of the band categories. */
   initialOccasion?: string;
+  /** Example message in the empty gift note box. */
+  notePlaceholder?: string;
 }) {
   const { cart, addGiftSet, removeGiftSet } = useCart();
   const hasFlavors = config.flavors.length > 0;
@@ -419,7 +422,7 @@ export function GiftSetBuilder({
             value={note}
             maxLength={config.noteMaxLength}
             rows={3}
-            placeholder="Happy holidays! Save me a square."
+            placeholder={notePlaceholder}
             onChange={(e) => setNote(e.target.value)}
             aria-describedby="gift-note-count"
             className="scroll-mt-28 scroll-mb-36 resize-y rounded-2xl border-2 border-tf-black/15 bg-tf-white px-4 py-3 font-sans text-base focus:border-tf-black focus:outline-none"

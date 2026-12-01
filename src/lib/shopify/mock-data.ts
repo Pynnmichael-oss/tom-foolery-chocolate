@@ -472,6 +472,27 @@ export const MOCK_GIFT_SET_PRODUCTS: Product[] = [
       ["8 Caramels", 32],
     ]),
   }),
+  // Limited release (lib/gift-builder/sets.ts LIMITED_RELEASES) — mirrors
+  // the real Shopify product: 4/8 count, rich-text copy, several photos.
+  {
+    ...makeProduct({
+      id: "gid://mock/Product/92",
+      handle: "first-crush-bon-bon-sampler",
+      title: "First Crush Signature Bon Bon Sampler",
+      description: "You never forget your first crush. Four handcrafted bon bons, here for Valentine's only.",
+      bg: "DE5C42",
+      fg: "F5EFE6",
+      variants: giftSetVariants(9200, "Count", [
+        ["4 Bon Bons", 20],
+        ["8 Bon Bons", 38],
+      ]),
+    }),
+    descriptionHtml:
+      "<p><strong>You never forget your first crush.</strong></p><p>First Crush turns childhood firsts into four handcrafted bon bons. Here for Valentine's only.</p><p><strong>What's inside</strong></p><ul><li><strong>Florida Family Vacation:</strong> key lime pie ganache and graham cracker crust.</li><li><strong>Saturday Morning Cartoons:</strong> cinnamon cereal milk ganache.</li><li><strong>Afternoon at the Movies:</strong> butter popcorn ganache.</li><li><strong>Rainy Day in the Kitchen:</strong> brownie batter ganache and salted caramel.</li></ul><p><em>Contains milk, soy, wheat and eggs.</em></p>",
+    images: ["Box", "Open box", "Bon bons", "Cross-section"].map((label) =>
+      placeholderImage(`First Crush — ${label}`, "DE5C42", "F5EFE6")
+    ),
+  },
 ];
 
 /** $0 "(Gift Set)" component products — the set's contents as real-SKU
@@ -511,6 +532,17 @@ export const MOCK_GIFT_COMPONENT_PRODUCTS: Product[] = [
       componentVariant("gid://mock/ProductVariant/8892", "8 Count", "F002A"),
     ],
   }),
+  makeProduct({
+    id: "gid://mock/Product/88",
+    handle: "first-crush-bon-bons-gift-set",
+    title: "First Crush Bon Bons (Gift Set)",
+    description: "",
+    bg: "DE5C42",
+    variants: [
+      componentVariant("gid://mock/ProductVariant/8881", "4 Count", "F001"),
+      componentVariant("gid://mock/ProductVariant/8882", "8 Count", "F001A"),
+    ],
+  }),
   // One variant per band (titles match the mock bands in lib/gift-builder/queries.ts).
   makeProduct({
     id: "gid://mock/Product/87",
@@ -518,7 +550,16 @@ export const MOCK_GIFT_COMPONENT_PRODUCTS: Product[] = [
     title: "Gift Band (Gift Set)",
     description: "",
     bg: "E8BC5C",
-    variants: ["Black & White Bow", "Merry Christmas", "Season's Treatings", "Have Your Cake", "Thanks a Bunch"].map(
+    variants: [
+      "Black & White Bow",
+      "Merry Christmas",
+      "Season's Treatings",
+      "Have Your Cake",
+      "Thanks a Bunch",
+      "Be Mine",
+      "Crushing On You",
+      "Sweet on You",
+    ].map(
       (band, i) => componentVariant(`gid://mock/ProductVariant/887${i}`, band, `BAND-${i + 1}`)
     ),
   }),
