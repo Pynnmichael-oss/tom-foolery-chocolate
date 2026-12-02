@@ -375,7 +375,7 @@ const GIFT_STEPS = [
   },
   {
     title: "Pick their day",
-    body: "Choose when each person’s email goes out, any day through Dec 31. Christmas morning works.",
+    body: "Choose when each person’s email goes out, any day through January 10. Christmas morning works.",
   },
   {
     title: "We take it from there",
@@ -398,7 +398,7 @@ export function SocietyGifting({ phase }: { phase: SalePhase }) {
               The Easiest Gift You&rsquo;ll Give This Year
             </Headline>
             <BodyText className="max-w-2xl">
-              Buy before Cyber Monday for as many people as you like. Each one hears about it
+              Buy by January 10 for as many people as you like. Each one hears about it
               on the day you choose. No wrapping, no shipping deadlines, no guessing sizes.
             </BodyText>
           </div>
@@ -508,8 +508,8 @@ const FAQS: Array<{ q: string; a: string; open?: boolean }> = [
     a: "They can change the address each month when they pick their bars.",
   },
   {
-    q: "Can I join after Cyber Monday?",
-    a: "Memberships are only sold through Cyber Monday, 11/30. Sign up for our newsletter and we’ll tell you first when the next season opens.",
+    q: "Can I join after January 10?",
+    a: "Memberships are only sold through January 10. Sign up for our newsletter and we’ll tell you first when the next season opens.",
   },
 ];
 

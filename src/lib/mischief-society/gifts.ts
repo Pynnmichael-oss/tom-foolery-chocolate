@@ -102,7 +102,8 @@ export function formatGiftDate(iso: string): string {
 }
 
 /** Loose date parsing for the "paste a list" box: 12/25, 12/25/2026,
- * 2026-12-25, Dec 25, December 25. Year defaults to the gift year. */
+ * 2026-12-25, Dec 25, December 25. Without a year, a date that would fall
+ * before the gift window (e.g. 1/5) means next year. */
 export function parseLooseDate(input: string, year = Number(GIFT_DATE_MIN.slice(0, 4))): string | null {
   const s = input.trim();
   if (!s) return null;
@@ -111,15 +112,23 @@ export function parseLooseDate(input: string, year = Number(GIFT_DATE_MIN.slice(
   if (m) return `${m[1]}-${pad(m[2])}-${pad(m[3])}`;
   m = /^(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?$/.exec(s);
   if (m) {
-    const y = m[3] ? (m[3].length === 2 ? 2000 + Number(m[3]) : Number(m[3])) : year;
-    return `${y}-${pad(m[1])}-${pad(m[2])}`;
+    if (m[3]) {
+      const y = m[3].length === 2 ? 2000 + Number(m[3]) : Number(m[3]);
+      return `${y}-${pad(m[1])}-${pad(m[2])}`;
+    }
+    return inWindow(year, `${pad(m[1])}-${pad(m[2])}`);
   }
   m = /^([A-Za-z]{3})[A-Za-z]*\.?\s+(\d{1,2})$/.exec(s);
   if (m) {
     const i = MONTHS.findIndex((x) => x.toLowerCase() === m![1].toLowerCase());
-    if (i >= 0) return `${year}-${pad(i + 1)}-${pad(m[2])}`;
+    if (i >= 0) return inWindow(year, `${pad(i + 1)}-${pad(m[2])}`);
   }
   return null;
+}
+
+function inWindow(year: number, monthDay: string): string {
+  const d = `${year}-${monthDay}`;
+  return d < GIFT_DATE_MIN ? `${year + 1}-${monthDay}` : d;
 }
 
 /** "Name, email, date" lines (comma or tab separated, any order) → rows.
