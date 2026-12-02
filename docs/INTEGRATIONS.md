@@ -292,8 +292,7 @@ edit to that file.
 per recipient in a single `cartLinesAdd`, each carrying line attributes
 `Gift for`, `Recipient email`, `Send gift email on` (YYYY-MM-DD), `From`
 and `Gift note`. Those become line item properties on the order. Send
-dates run from the sale opening to Dec 31, so every recipient is on the
-member list before the January pick-your-bars email. The product's own
+dates run from the sale opening to Jan 10, when memberships close. The product's own
 `/shop/[handle]` page redirects to `/mischief-society` and it's kept out
 of the shop grid and sitemap.
 

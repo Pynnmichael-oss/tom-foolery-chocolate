@@ -8,7 +8,7 @@ import { Preheader, Headline } from "@/components/ui/typography";
 import { trackAddToCart } from "@/lib/analytics/ga";
 import type { CartLineInput, Money, Product, ProductVariant } from "@/lib/shopify/types";
 import {
-  GIFT_DATE_DEFAULT,
+  defaultGiftDate,
   GIFT_DATE_MAX,
   GIFT_DATE_MIN,
   GIFT_NOTE_MAX,
@@ -76,7 +76,7 @@ function installment(amount: number, currencyCode: string): string {
 }
 
 let nextKey = 1;
-function blankRecipient(sendDate = GIFT_DATE_DEFAULT, bars: TierBars = 3): Recipient {
+function blankRecipient(sendDate = defaultGiftDate(), bars: TierBars = 3): Recipient {
   return { key: nextKey++, name: "", email: "", sendDate, note: "", bars };
 }
 
@@ -184,7 +184,7 @@ export function MembershipPicker({
 
   function addRecipient() {
     const last = recipients[recipients.length - 1];
-    const r = blankRecipient(last?.sendDate ?? GIFT_DATE_DEFAULT, last?.bars ?? 3);
+    const r = blankRecipient(last?.sendDate ?? defaultGiftDate(), last?.bars ?? 3);
     setRecipients((rs) => [...rs, r]);
     setActiveKey(r.key);
     requestAnimationFrame(() => document.getElementById(`${uid}-${r.key}-name`)?.focus());
@@ -204,7 +204,7 @@ export function MembershipPicker({
   }
 
   function addFromPaste() {
-    const fallback = recipients[0]?.sendDate ?? GIFT_DATE_DEFAULT;
+    const fallback = recipients[0]?.sendDate ?? defaultGiftDate();
     const { rows, skipped } = parseRecipientList(pasteText, fallback);
     const fresh = rows.map((row) => ({ ...blankRecipient(row.sendDate), name: row.name, email: row.email }));
     setRecipients((rs) => {

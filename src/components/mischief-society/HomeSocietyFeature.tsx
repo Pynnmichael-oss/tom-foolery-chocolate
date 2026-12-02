@@ -25,10 +25,10 @@ import { useSalePhase } from "./useSalePhase";
  * - Before doors open: the gift set keeps the hero button and the lead
  *   feature. The Society shows up once, lower down, as a teaser with the
  *   note that doors open soon and a "get the heads-up" link.
- * - During the sale (11/24 – 11/30): the Society takes over the hero
+ * - During the sale (11/24 – 1/10): the Society takes over the hero
  *   button and moves into the lead slot (no countdown). The
  *   gift set drops to second, as the quick gift for this week.
- * - After Cyber Monday: the Society disappears and the page is back to
+ * - After January 10: the Society disappears and the page is back to
  *   normal.
  *
  * Phase is re-checked in the browser (useSalePhase), so the swap happens
@@ -91,7 +91,7 @@ function SocietyFeature({ phase }: { phase: Exclude<SalePhase, "closed"> }) {
             {live ? "The Mischief Society · Doors Are Open" : `The Mischief Society · Opens ${SALE_OPENS_LABEL}`}
           </Preheader>
           <Headline as="h2" size="md" className="text-balance">
-            {live ? "Six Months of Mischief. Doors Close Cyber Monday." : "Six Months of Mischief, Coming Soon."}
+            {live ? "Six Months of Mischief. Doors Close January 10." : "Six Months of Mischief, Coming Soon."}
           </Headline>
           <BodyText className="max-w-lg text-tf-white/85">
             {live

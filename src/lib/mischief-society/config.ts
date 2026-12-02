@@ -1,6 +1,6 @@
 /**
  * The Mischief Society — a six-month chocolate membership sold only over
- * Thanksgiving week through Cyber Monday. Everything date- or product-specific lives
+ * Thanksgiving week through January 10. Everything date- or product-specific lives
  * here so next season is an edit to this file, not a hunt through
  * components.
  *
@@ -32,25 +32,31 @@ export const JOIN_GIFT_ANCHOR = "join-gift";
 /** Sale window, Chicago time. Add to Cart is only live in between. */
 /** Opened early (Tue 11/24) instead of Black Friday. */
 export const SALE_OPENS_AT = "2026-11-24T00:00:00-06:00";
-export const SALE_CLOSES_AT = "2026-11-30T23:59:59-06:00";
+/** Extended from Cyber Monday: memberships stay open through Sun 1/10. */
+export const SALE_CLOSES_AT = "2027-01-10T23:59:59-06:00";
 
 /** Shown as plain copy ("Doors open Black Friday, 11/27"). */
 export const SALE_OPENS_LABEL = "Tuesday, 11/24";
-export const SALE_CLOSES_LABEL = "Cyber Monday, 11/30";
+export const SALE_CLOSES_LABEL = "January 10";
 
 /** Membership months — members pick their bars from a monthly email. */
 export const MEMBERSHIP_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"] as const;
 export const MEMBERSHIP_YEAR = 2027;
 
 /** Gift emails can go out any day from today (the day of purchase)
- * through Dec 31, so every recipient is on the member list before the
- * January pick-your-bars email. GIFT_DATE_MIN is only a floor under
+ * through the day memberships close (Jan 10). GIFT_DATE_MIN is only a floor under
  * "today": set to the start of pre-launch testing so test orders can use
  * today's date. It also starts the order window the daily gift job reads.
  * YYYY-MM-DD, compared as strings. */
 export const GIFT_DATE_MIN = "2026-11-18";
-export const GIFT_DATE_MAX = "2026-12-31";
+export const GIFT_DATE_MAX = "2027-01-10";
 export const GIFT_DATE_DEFAULT = "2026-12-25";
+
+/** The send date a new gift starts with: Christmas, or today once
+ * Christmas has passed. */
+export function defaultGiftDate(today: string = societyToday()): string {
+  return today > GIFT_DATE_DEFAULT ? today : GIFT_DATE_DEFAULT;
+}
 
 /** Shop Pay Installments: the price shown as "or 4 interest-free payments
  * of $X". Shopify decides eligibility at checkout (it must be turned on in
