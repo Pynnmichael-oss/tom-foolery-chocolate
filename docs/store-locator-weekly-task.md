@@ -78,8 +78,9 @@ LOAD TOOLS with ToolSearch: "hubspot" (search_crm_objects only; you never write 
 
 THE SHEET: "Tom Foolery Store Locator", id 1Vp7_dqUGr9IN9ntpPRVpImIwf7tWSfIPPjyQcLxWOCM. Two tabs.
 
-Tab "Stores" (SOURCE OF TRUTH, and PUBLISHED TO THE WEB, so everything in it is public). Header row, columns A-L:
-A Store | B Status | C Street | D City | E State | F ZIP | G Website | H Instagram | I Phone | J Last paid order | K HubSpot ID | L Updated
+Tab "Stores" (SOURCE OF TRUTH, and PUBLISHED TO THE WEB, so everything in it is public). Header row, columns A-M:
+A Store | B Status | C Street | D City | E State | F ZIP | G Website | H Instagram | I Phone | J Last paid order | K HubSpot ID | L Updated | M Neighborhood
+- Neighborhood is only for shops in the City of Chicago (the website groups them by it on /chicago): the everyday neighborhood name a Chicagoan would use, e.g. Andersonville, Lakeview, Pilsen. Blank for shops anywhere else.
 - Status is a dropdown: Listed (map shows street address and exact pin) / City only / Needs review (both show name and "City, ST" only) / Hidden (not on the map).
 - Street/City/State/ZIP are the shop a customer walks into. NEVER put a ship-to, home, or unverified address in this tab, and never put notes here.
 - Rows with no HubSpot ID were added by hand by Garrett: never touch them.
@@ -90,7 +91,7 @@ A Store | B Locator status | C Storefront street | D Storefront city | E State |
 One row per company you have researched. Ship-to addresses and reasoning go here only.
 
 STEP 1. READ BOTH SIDES.
- a. Read all of Stores!A:L and Research log!A:N. Find columns by header name in case they have been re-ordered. Build a lookup of Stores rows by HubSpot ID.
+ a. Read all of Stores!A:M and Research log!A:N. Find columns by header name in case they have been re-ordered. Build a lookup of Stores rows by HubSpot ID.
  b. HubSpot search_crm_objects, objectType COMPANY, filter last_order_date GTE (today minus 90 days), limit 200, properties: name, address, address2, city, state, zip, website, phone, instagram_handle, company_category, account_channel, last_order_date, order_count, lifetime_revenue. Page through if total exceeds 200. Keep only real retail accounts: order_count > 0 AND lifetime_revenue > 0 AND company_category is not media or corporate_gifting AND account_channel is not corporate. Skip the rest silently.
  HubSpot's address/city/state/zip on a company is the marketplace SHIP-TO (set by "TF Ops Sync" from Faire orders). For about 1 in 4 accounts it is the owner's home or a sister business, not the shop. Treat it as a lead for research, never as the storefront.
 
@@ -105,7 +106,7 @@ STEP 4. DECIDE, conservatively. Publishing a private home address is the one mis
 
 STEP 5. ADD EACH NEW ACCOUNT TO THE SHEET (append_values; first re-check column K / L so no company ever gets a second row).
  Stores tab, one row:
- - Listed: A = name as HubSpot has it (do not restyle; put any different trading name in the Research log note); B = Listed; C = verified storefront street (unit as ", Suite 2"; no PO boxes); D/E/F = the storefront's city, 2-letter state, 5-digit ZIP; G/H/I = website, Instagram handle (@name), phone as (xxx) xxx-xxxx when HubSpot or the shop's own site gives them, else blank; J = HubSpot last_order_date; K = HubSpot company ID; L = today.
+ - Listed: A = name as HubSpot has it (do not restyle; put any different trading name in the Research log note); B = Listed; C = verified storefront street (unit as ", Suite 2"; no PO boxes); D/E/F = the storefront's city, 2-letter state, 5-digit ZIP; G/H/I = website, Instagram handle (@name), phone as (xxx) xxx-xxxx when HubSpot or the shop's own site gives them, else blank; J = HubSpot last_order_date; K = HubSpot company ID; L = today; M = the neighborhood, only when the storefront is in the City of Chicago and you are confident which one it is (from the street address, or the shop calling itself e.g. "an Andersonville shop"), else blank.
  - Needs review: same, but B = Needs review, C BLANK, and D/E/F = the town, state and ZIP only (the verified storefront's if you found a likely one, otherwise the ship-to's town/state/ZIP; a town is safe to show, a street is not).
  Research log tab, one row: A name; B Listed / Needs review; C-F the storefront you found (or the candidate, if unsure); G Result; H = YES for Needs review rows, else blank; I = note, for flagged rows starting "DECIDE:" and saying in one sentence what Garrett needs to decide and what you found; J best source URL; K the ship-to exactly as HubSpot has it; L HubSpot ID; M today; N today.
 
