@@ -19,6 +19,9 @@ export interface Stockist {
   website?: string;
   instagram?: string;
   phone?: string;
+  /** Optional "Neighborhood" from the sheet (e.g. "Andersonville"), for
+   * grouping on /chicago. */
+  neighborhood?: string;
 }
 
 /** A store as read from the sheet, before it has coordinates. */

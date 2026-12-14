@@ -6,8 +6,7 @@ import { buttonClasses } from "@/components/ui/buttonClasses";
 import { StockistDetails } from "@/components/stockists/StockistDetails";
 import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { getChicagoStockists } from "@/lib/stockists";
-import type { Stockist } from "@/lib/stockists/types";
+import { getChicagoStockists, type StockistGroup } from "@/lib/stockists";
 import { getProduct } from "@/lib/shopify/queries";
 import { formatMoney, shopifyImageAtWidth } from "@/lib/shopify/format";
 import { BASE_OPEN_GRAPH, DEFAULT_OG_IMAGE } from "@/lib/site";
@@ -43,20 +42,43 @@ function listNames(names: string[]): string {
   return `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
 }
 
-function StoreList({ stores }: { stores: Stockist[] }) {
+/** One neighborhood (or town) and its shops. Shop names are bold text
+ * rather than headings — the neighborhood is the heading that matters. */
+function GroupBlock({ group }: { group: StockistGroup }) {
   return (
-    <ul className="grid gap-fluid-sm sm:grid-cols-2 lg:grid-cols-3">
-      {stores.map((store) => (
-        <li
-          key={store.id}
-          className="rounded-[4px] border-[1.5px] border-tf-black bg-tf-white p-fluid-sm"
-        >
-          <h4 className="mb-1 font-sans text-base font-black text-tf-black">{store.name}</h4>
-          <StockistDetails stockist={store} />
-        </li>
-      ))}
-    </ul>
+    <div className="mb-fluid-md break-inside-avoid border-t-[1.5px] border-tf-black pt-fluid-xs">
+      <h4 className="mb-fluid-xs font-display text-2xl font-semibold text-tf-black">{group.name}</h4>
+      <ul className="flex flex-col gap-fluid-sm">
+        {group.stores.map((store) => (
+          <li key={store.id}>
+            <p className="mb-1 font-sans text-base font-black text-tf-black">{store.name}</p>
+            <StockistDetails stockist={store} />
+          </li>
+        ))}
+      </ul>
+    </div>
   );
+}
+
+function GroupSection({ title, groups }: { title: string; groups: StockistGroup[] }) {
+  if (groups.length === 0) return null;
+  return (
+    <div className="flex flex-col gap-fluid-sm">
+      <h3 className="font-sans text-sm font-black uppercase tracking-[0.075em] text-tf-black">
+        {title}
+      </h3>
+      <div className="gap-fluid-md sm:columns-2 lg:columns-3">
+        {groups.map((group) => (
+          <GroupBlock key={group.name} group={group} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** "Lakeview (Hooley Market and POP/Culture Chicago)" */
+function describeGroup(group: StockistGroup): string {
+  return `${group.name} (${listNames(group.stores.map((s) => s.name))})`;
 }
 
 /**
@@ -75,7 +97,15 @@ export default async function ChicagoPage() {
     getProduct(MALORT_HANDLE).catch(() => null),
     getChicagoStockists(),
   ]);
-  const allStores = [...stores.city, ...stores.suburbs];
+  const hasStores = stores.neighborhoods.length + stores.towns.length > 0;
+  const whereText = [
+    stores.neighborhoods.length > 0 &&
+      `in ${listNames(stores.neighborhoods.map(describeGroup))}`,
+    stores.towns.length > 0 &&
+      `around Chicagoland in ${listNames(stores.towns.map(describeGroup))}`,
+  ]
+    .filter(Boolean)
+    .join(", and ");
   const image = product?.images[0];
   const priceFrom = product ? formatMoney(product.priceRange.min) : null;
 
@@ -84,11 +114,11 @@ export default async function ChicagoPage() {
       q: "Where can I buy Malört caramels in Chicago?",
       a: "Online only — order them here and we'll ship them to you anywhere in Chicago (or anywhere else in the U.S.). You won't find them in shops.",
     },
-    ...(allStores.length > 0
+    ...(hasStores
       ? [
           {
             q: "Where can I find Tom Foolery chocolate in Chicago?",
-            a: `Our chocolate bars are on the shelves at ${listNames(allStores.map((s) => s.name))}. Selection varies by shop, so call ahead if you're after a particular flavor.`,
+            a: `Our chocolate bars are on the shelves ${whereText}. Selection varies by shop, so call ahead if you're after a particular flavor.`,
           },
         ]
       : []),
@@ -194,25 +224,10 @@ export default async function ChicagoPage() {
           </BodyText>
         </div>
 
-        {stores.city.length > 0 && (
-          <div className="flex flex-col gap-fluid-sm">
-            <h3 className="font-sans text-sm font-black uppercase tracking-[0.075em] text-tf-black">
-              In the City
-            </h3>
-            <StoreList stores={stores.city} />
-          </div>
-        )}
+        <GroupSection title="Chicago Neighborhoods" groups={stores.neighborhoods} />
+        <GroupSection title="Around Chicagoland" groups={stores.towns} />
 
-        {stores.suburbs.length > 0 && (
-          <div className="flex flex-col gap-fluid-sm">
-            <h3 className="font-sans text-sm font-black uppercase tracking-[0.075em] text-tf-black">
-              Around Chicagoland
-            </h3>
-            <StoreList stores={stores.suburbs} />
-          </div>
-        )}
-
-        {allStores.length === 0 && (
+        {!hasStores && (
           <BodyText className="text-center text-fg/80">
             We&rsquo;re between restocks right now — order online and we&rsquo;ll ship to you.
           </BodyText>
