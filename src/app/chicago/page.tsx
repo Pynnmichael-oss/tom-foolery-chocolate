@@ -6,30 +6,37 @@ import { buttonClasses } from "@/components/ui/buttonClasses";
 import { StockistDetails } from "@/components/stockists/StockistDetails";
 import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { ProductJsonLd } from "@/components/seo/ProductJsonLd";
+import { StockistListJsonLd } from "@/components/seo/StockistListJsonLd";
+import { OutletMark } from "@/components/press/OutletMark";
 import { getChicagoStockists, type StockistGroup } from "@/lib/stockists";
+import { getPressMentions } from "@/lib/press";
 import { getProduct } from "@/lib/shopify/queries";
 import { formatMoney, shopifyImageAtWidth } from "@/lib/shopify/format";
+import { CHICAGO_FEATURED_PRESS_URLS, CHICAGO_PATH, MALORT_HANDLE, MALORT_PATH } from "@/lib/chicago";
 import { BASE_OPEN_GRAPH, DEFAULT_OG_IMAGE } from "@/lib/site";
 
-/** The Malört Caramels product in Shopify. */
-const MALORT_HANDLE = "malort_caramel";
-const MALORT_PATH = `/shop/${MALORT_HANDLE}`;
-
-const TITLE = "Malört Caramels & Chicago Shops";
+/** Written in full (`absolute`): the root layout's "— Tom Foolery
+ * Chocolates" suffix would double the brand. */
+const TITLE = "Chocolate Made in Chicago: Malört Caramels, Gifts & Where to Buy | Tom Foolery";
+const SHARE_TITLE = "Chocolate Made in Chicago | Tom Foolery";
 const DESCRIPTION =
-  "Malört caramels, handcrafted in Chicago. Plus where to find our small-batch chocolate bars around town.";
+  "Small-batch chocolate bars and Malört caramels, handcrafted in Chicago. Find us in shops from Andersonville to Pilsen, or ship a taste of Chicago anywhere in the U.S.";
 
 export const metadata: Metadata = {
-  title: TITLE,
+  title: { absolute: TITLE },
   description: DESCRIPTION,
-  alternates: { canonical: "/chicago" },
+  alternates: { canonical: CHICAGO_PATH },
   openGraph: {
     ...BASE_OPEN_GRAPH,
-    url: "/chicago",
-    title: TITLE,
+    url: CHICAGO_PATH,
+    title: SHARE_TITLE,
     description: DESCRIPTION,
     images: [DEFAULT_OG_IMAGE],
   },
+  // A page-level `twitter` replaces the layout's, so the card type is
+  // restated here.
+  twitter: { card: "summary_large_image", title: SHARE_TITLE, description: DESCRIPTION },
 };
 
 // Same cadence as /find-us — keep equal to SHEET_REVALIDATE_SECONDS in
@@ -82,10 +89,12 @@ function describeGroup(group: StockistGroup): string {
 }
 
 /**
- * /chicago — a landing page for Chicago searches ("malort caramels",
- * "chocolate shop chicago", "where to buy malort chocolate"). Two jobs:
- * sell the Malört Caramels (Shopify product `malort_caramel`), and list
- * the Chicagoland shops that carry Tom Foolery.
+ * /chicago — a landing page for broad Chicago searches ("chocolate made
+ * in Chicago", "Chicago chocolate gifts", "Chicago food gifts to ship",
+ * "where to buy Tom Foolery in Chicago"). The Malört Caramels get a
+ * featured section, but the product page (/shop/malort_caramel) is the
+ * one meant to rank for "Malört caramels" — this page links to it rather
+ * than competing with it.
  *
  * The shops come from the same Google Sheet as /find-us
  * (getChicagoStockists → getStockists), so a store added to or dropped
@@ -93,10 +102,15 @@ function describeGroup(group: StockistGroup): string {
  * server list, not the interactive map, so crawlers can read every name.
  */
 export default async function ChicagoPage() {
-  const [product, stores] = await Promise.all([
+  const [product, stores, press] = await Promise.all([
     getProduct(MALORT_HANDLE).catch(() => null),
     getChicagoStockists(),
+    getPressMentions().catch(() => []),
   ]);
+  const featuredPress = press.filter((m) => CHICAGO_FEATURED_PRESS_URLS.includes(m.url));
+  // Every shop, in the order the page lists them — the ItemList markup
+  // and the visible list come from this same data.
+  const allStores = [...stores.neighborhoods, ...stores.towns].flatMap((g) => g.stores);
   const hasStores = stores.neighborhoods.length + stores.towns.length > 0;
   const whereText = [
     stores.neighborhoods.length > 0 &&
@@ -109,10 +123,12 @@ export default async function ChicagoPage() {
   const image = product?.images[0];
   const priceFrom = product ? formatMoney(product.priceRange.min) : null;
 
+  // One list for both the visible FAQ and the FAQPage markup, so the
+  // two can't drift apart.
   const faqs = [
     {
       q: "Where can I buy Malört caramels in Chicago?",
-      a: "Online only — order them here and we'll ship them to you anywhere in Chicago (or anywhere else in the U.S.). You won't find them in shops.",
+      a: "Online, and at our in-person markets when we're out. Order here and we'll ship anywhere in Chicago (or anywhere else in the U.S.). You won't find them on shop shelves.",
     },
     ...(hasStores
       ? [
@@ -130,11 +146,18 @@ export default async function ChicagoPage() {
       q: "Is Tom Foolery made in Chicago?",
       a: "Yes — every bar and caramel is handcrafted in small batches in Chicago, with 100% real chocolate.",
     },
+    {
+      q: "Can I send Tom Foolery to someone outside Chicago?",
+      a: "Yes. We ship anywhere in the U.S. Build a gift set, add a note, and we'll send a little piece of Chicago their way.",
+    },
   ];
 
   return (
     <main id="main-content" className="flex min-h-dvh w-full flex-col">
-      <BreadcrumbJsonLd crumbs={[{ name: "Chicago", path: "/chicago" }]} />
+      <BreadcrumbJsonLd crumbs={[{ name: "Chicago", path: CHICAGO_PATH }]} />
+      {/* The same generator (and @id) as the product page's own markup. */}
+      {product && <ProductJsonLd product={product} />}
+      <StockistListJsonLd name="Chicagoland shops that carry Tom Foolery" stores={allStores} />
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -151,17 +174,18 @@ export default async function ChicagoPage() {
       <section className="mx-auto flex w-full max-w-4xl flex-col items-center gap-fluid-sm px-fluid-md pt-fluid-lg pb-fluid-md text-center">
         <Preheader>Made in Chicago</Preheader>
         <Headline as="h1" size="md">
-          Malört Caramels, From Chicago With Love (and Bitterness)
+          Chocolate Made in Chicago (Bitterness Optional)
         </Headline>
         <BodyText size="lg" className="max-w-2xl text-fg/80">
-          Chicago&rsquo;s most divisive shot, folded into a gooey, handmade caramel.
+          Small-batch bars and Chicago&rsquo;s most divisive shot, folded into a caramel. Grab
+          them around town or ship them anywhere.
         </BodyText>
         <div className="flex flex-wrap justify-center gap-fluid-sm pt-fluid-xs">
-          <Link href={MALORT_PATH} className={buttonClasses("primary")}>
-            Shop Malört Caramels
+          <Link href="/shop" className={buttonClasses("primary")}>
+            Shop Chicago Chocolate
           </Link>
           <a href="#chicago-shops" className={buttonClasses("secondary")}>
-            Find Our Bars Around Town
+            Find Us Around Town
           </a>
         </div>
       </section>
@@ -172,7 +196,7 @@ export default async function ChicagoPage() {
           <div className="relative aspect-square overflow-hidden rounded-[4px] border-[1.5px] border-tf-black">
             <Image
               src={shopifyImageAtWidth(image, 1200).url}
-              alt={image.altText || "Tom Foolery Malört Caramels"}
+              alt={image.altText || "Tom Foolery chocolates"}
               fill
               sizes="(min-width: 768px) 50vw, 100vw"
               className="object-cover"
@@ -208,6 +232,57 @@ export default async function ChicagoPage() {
         </div>
       </section>
 
+      {/* Why Chicago */}
+      <section className="mx-auto flex w-full max-w-3xl flex-col items-center gap-fluid-sm px-fluid-md py-fluid-lg text-center">
+        <Preheader size="sm">Why Chicago</Preheader>
+        <Headline as="h2" size="sm">
+          Made Here, On Purpose
+        </Headline>
+        <BodyText className="text-fg/80">
+          Tom Foolery is made in Chicago &mdash; every bar and caramel, in small batches, with
+          100% real chocolate.
+        </BodyText>
+        <BodyText className="text-fg/80">
+          Chicago shows up in the flavors, too: Malört caramels for the brave, and bars built to
+          be shared at whatever party you&rsquo;re headed to.
+        </BodyText>
+        <BodyText className="text-fg/80">
+          Sending Chicago out of town? We ship anywhere in the U.S., so a box of Malört caramels
+          or a Build Your Own bar set makes an easy &ldquo;greetings from Chicago&rdquo; gift.
+        </BodyText>
+        <div className="flex flex-wrap justify-center gap-fluid-sm pt-fluid-xs">
+          <Link href="/gifts/build" className={buttonClasses("primary")}>
+            Build a Gift Set
+          </Link>
+          <Link href="/gifting" className={buttonClasses("secondary")}>
+            Corporate &amp; Group Gifts
+          </Link>
+        </div>
+        {featuredPress.length > 0 && (
+          <div className="mt-fluid-sm flex flex-col items-center gap-fluid-xs border-t border-tf-black/15 pt-fluid-sm">
+            <Preheader size="sm">As featured in</Preheader>
+            <ul className="flex flex-wrap justify-center gap-fluid-md">
+              {featuredPress.map((mention) => (
+                <li key={mention.url}>
+                  <a
+                    href={mention.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex flex-col items-center gap-1 text-tf-black hover:text-tf-cinnamon-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tf-cinnamon"
+                  >
+                    <OutletMark outlet={mention.outlet} url={mention.url} logo={mention.logo} />
+                    <span className="font-sans text-sm text-fg/70 underline decoration-tf-cinnamon decoration-2 underline-offset-4">
+                      {mention.headline}
+                    </span>
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </section>
+
       {/* Shops */}
       <section
         id="chicago-shops"
@@ -219,8 +294,8 @@ export default async function ChicagoPage() {
             Where to Find Our Bars Around Town
           </Headline>
           <BodyText className="max-w-xl text-fg/80">
-            Our chocolate bars are on the shelves at these Chicagoland shops, every one restocked
-            in the last few months.
+            Our bars are on the shelves at these Chicagoland shops. Selection varies, so call
+            ahead if you&rsquo;re after a particular flavor.
           </BodyText>
         </div>
 

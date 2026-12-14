@@ -1,4 +1,4 @@
-import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { SITE_URL } from "@/lib/site";
 import type { Product, ProductVariant } from "@/lib/shopify/types";
 import { JsonLd } from "./JsonLd";
 import { ORGANIZATION_ID } from "./OrganizationJsonLd";
@@ -38,7 +38,9 @@ export function ProductJsonLd({ product }: { product: Product }) {
     url,
     image: images,
     ...(firstSku ? { sku: firstSku } : {}),
-    brand: { "@type": "Brand", name: SITE_NAME },
+    // The brand is the Organization the root layout already describes
+    // (OrganizationJsonLd), referenced rather than restated.
+    brand: { "@id": ORGANIZATION_ID },
     ...(offers.length === 1 ? { offers: offers[0] } : offers.length > 1 ? { offers } : {}),
   };
 
