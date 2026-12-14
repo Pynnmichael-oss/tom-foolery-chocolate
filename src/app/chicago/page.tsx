@@ -18,7 +18,7 @@ const MALORT_PATH = `/shop/${MALORT_HANDLE}`;
 
 const TITLE = "Malört Caramels & Chicago Shops";
 const DESCRIPTION =
-  "Malört caramels, handcrafted in Chicago and sold online. Plus the Chicago shops that carry our small-batch chocolate bars.";
+  "Malört caramels, handcrafted in Chicago. Plus where to find our small-batch chocolate bars around town.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -124,15 +124,14 @@ export default async function ChicagoPage() {
           Malört Caramels, From Chicago With Love (and Bitterness)
         </Headline>
         <BodyText size="lg" className="max-w-2xl text-fg/80">
-          Chicago&rsquo;s most divisive shot, folded into a gooey, handmade caramel. Sold online
-          only, and shipped straight to your door.
+          Chicago&rsquo;s most divisive shot, folded into a gooey, handmade caramel.
         </BodyText>
         <div className="flex flex-wrap justify-center gap-fluid-sm pt-fluid-xs">
           <Link href={MALORT_PATH} className={buttonClasses("primary")}>
             Shop Malört Caramels
           </Link>
           <a href="#chicago-shops" className={buttonClasses("secondary")}>
-            Find Our Bars in Chicago
+            Find Our Bars Around Town
           </a>
         </div>
       </section>
@@ -163,7 +162,6 @@ export default async function ChicagoPage() {
           <ul className="list-disc pl-5 font-sans text-fg/80">
             <li>Handcrafted in small batches in Chicago</li>
             <li>Comes in a 4-count or 8-count box</li>
-            <li>Sold online only, shipped anywhere in the U.S.</li>
             <li>A gift any Chicagoan (or Chicago transplant) will get</li>
           </ul>
           {priceFrom && (
@@ -188,11 +186,11 @@ export default async function ChicagoPage() {
         <div className="flex flex-col items-center gap-fluid-xs text-center">
           <Preheader>Where&rsquo;s Tom?</Preheader>
           <Headline as="h2" size="sm">
-            Chicago Shops That Carry Tom Foolery
+            Where to Find Our Bars Around Town
           </Headline>
           <BodyText className="max-w-xl text-fg/80">
             Our chocolate bars are on the shelves at these Chicagoland shops, every one restocked
-            in the last few months. (The Malört caramels are online only.)
+            in the last few months.
           </BodyText>
         </div>
 
