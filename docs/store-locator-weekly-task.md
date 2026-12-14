@@ -59,8 +59,9 @@ With nothing new in HubSpot, a healthy run just refreshes some
   in a *blank* Website, Instagram or (for City of Chicago shops)
   Neighborhood cell.
 - **Never** changes a name, status, address, website, Instagram, phone or
-  neighborhood already in the sheet; never touches rows without a HubSpot ID (those
-  are hand-added); never deletes or re-sorts rows.
+  neighborhood already in the sheet; on rows without a HubSpot ID (those
+  are hand-added) it only fills those blank cells; never deletes or
+  re-sorts rows.
 - **Lists a street address only** when the shop's own website gives it,
   or two independent listings agree. Anything doubtful goes in as *Needs
   review* with no street, and you get a push.
