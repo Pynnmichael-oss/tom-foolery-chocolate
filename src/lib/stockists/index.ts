@@ -3,6 +3,8 @@ import { geocodeAddress } from "./geocode";
 import { fetchSheetCsv, listingsFromCsv } from "./sheet";
 import type { Stockist, StockistSnapshot, StoreListing } from "./types";
 import { lookupZip } from "./zip";
+import { milesBetween } from "./distance";
+import { CHICAGO_ZIP_NEIGHBORHOODS, UNPLACED_NEIGHBORHOOD } from "./chicago-neighborhoods";
 
 export type { Stockist } from "./types";
 export { SHEET_REVALIDATE_SECONDS } from "./sheet";
@@ -102,4 +104,57 @@ export async function getStockists(): Promise<Stockist[]> {
     console.error("[stockists] Store sheet read failed — serving the committed snapshot instead.", error);
     return snapshot.stockists;
   }
+}
+
+/** Chicago's Loop — the centre /chicago measures "Chicagoland" from. */
+const CHICAGO_LOOP = { lat: 41.8781, lng: -87.6298 };
+
+/** How far from the Loop a shop can be and still count as Chicagoland
+ * on /chicago (takes in Lake Forest and Geneva; leaves out downstate). */
+export const CHICAGOLAND_RADIUS_MILES = 60;
+
+/** A heading on /chicago and the shops under it. */
+export interface StockistGroup {
+  name: string;
+  stores: Stockist[];
+}
+
+function groupBy(stores: Stockist[], key: (s: Stockist) => string): StockistGroup[] {
+  const groups = new Map<string, Stockist[]>();
+  for (const store of stores) {
+    const name = key(store);
+    groups.set(name, [...(groups.get(name) ?? []), store]);
+  }
+  return [...groups.entries()]
+    .map(([name, list]) => ({ name, stores: list.sort((a, b) => a.name.localeCompare(b.name)) }))
+    .sort((a, b) => a.name.localeCompare(b.name));
+}
+
+/**
+ * The /chicago page's shops: the same list /find-us maps (same sheet,
+ * same 90-day window, same fallback), cut to Illinois shops within
+ * CHICAGOLAND_RADIUS_MILES of the Loop. City shops are grouped by
+ * neighborhood (the sheet's Neighborhood column, else a guess from the
+ * ZIP — see chicago-neighborhoods.ts), suburban ones by town.
+ */
+export async function getChicagoStockists(): Promise<{
+  neighborhoods: StockistGroup[];
+  towns: StockistGroup[];
+}> {
+  const nearby = (await getStockists()).filter(
+    (s) => s.state === "IL" && milesBetween(s, CHICAGO_LOOP) <= CHICAGOLAND_RADIUS_MILES
+  );
+  const isCity = (s: Stockist) => s.city.toLowerCase() === "chicago";
+  const neighborhoods = groupBy(
+    nearby.filter(isCity),
+    (s) => s.neighborhood || CHICAGO_ZIP_NEIGHBORHOODS[s.zip] || UNPLACED_NEIGHBORHOOD
+  );
+  // The catch-all reads best last, after the named neighborhoods.
+  neighborhoods.sort(
+    (a, b) => Number(a.name === UNPLACED_NEIGHBORHOOD) - Number(b.name === UNPLACED_NEIGHBORHOOD)
+  );
+  return {
+    neighborhoods,
+    towns: groupBy(nearby.filter((s) => !isCity(s)), (s) => s.city),
+  };
 }

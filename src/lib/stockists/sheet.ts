@@ -28,6 +28,8 @@ export { parseCsv };
  *                    after this. Blank = always shown (for a shop added
  *                    by hand that should stay regardless of orders).
  *   HubSpot ID       optional; ties the row to its HubSpot company
+ *   Neighborhood     optional; groups Chicago shops on /chicago (when
+ *                    blank, /chicago guesses from the ZIP)
  *
  * The published tab is public, so it must only ever hold addresses that
  * are fine to print — never a ship-to. Research notes and ship-to
@@ -188,6 +190,7 @@ export function listingsFromCsv(csv: string, windowDays: number, now = Date.now(
       website: normalizeWebsite(read(row, "website")),
       instagram: normalizeInstagram(read(row, "instagram")),
       phone: normalizePhone(read(row, "phone")),
+      neighborhood: read(row, "neighborhood") || undefined,
     });
   }
 

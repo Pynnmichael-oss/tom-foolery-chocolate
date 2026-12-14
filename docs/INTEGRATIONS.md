@@ -562,6 +562,7 @@ HubSpot companies ──(weekly scheduled task)──▶ Google Sheet "Stores" t
 | Website, Instagram, Phone | Optional. |
 | Last paid order | `YYYY-MM-DD`. The shop drops off the map 90 days after this (`STOCKIST_WINDOW_DAYS`). **Blank = always shown** — for a shop added by hand. |
 | HubSpot ID | Ties the row to its HubSpot company; blank for hand-added shops. |
+| Neighborhood | Optional. Groups Chicago shops by neighborhood on `/chicago` (e.g. *Andersonville*). Blank = guessed from the ZIP (`src/lib/stockists/chicago-neighborhoods.ts`); fill it in when the guess is wrong. |
 
 Columns are matched by header name, so they can be re-ordered and extra
 columns added. Don't rename the headers above.
