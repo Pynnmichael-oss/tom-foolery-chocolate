@@ -16,9 +16,9 @@ import { BASE_OPEN_GRAPH, DEFAULT_OG_IMAGE } from "@/lib/site";
 const MALORT_HANDLE = "malort_caramel";
 const MALORT_PATH = `/shop/${MALORT_HANDLE}`;
 
-const TITLE = "Malört Caramels & Chicago Shops That Carry Tom Foolery";
+const TITLE = "Malört Caramels & Chicago Shops";
 const DESCRIPTION =
-  "Malört caramels and small-batch chocolate, handcrafted in Chicago. Find the Chicago shops that carry Tom Foolery, or order online.";
+  "Malört caramels, handcrafted in Chicago and sold online. Plus the Chicago shops that carry our small-batch chocolate bars.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -82,11 +82,16 @@ export default async function ChicagoPage() {
   const faqs = [
     {
       q: "Where can I buy Malört caramels in Chicago?",
-      a:
-        allStores.length > 0
-          ? `Tom Foolery is on the shelves at ${listNames(allStores.map((s) => s.name))}. What's in stock varies by shop, so give them a call before you go if you're after the Malört caramels — or order online and we'll ship them to you.`
-          : "Order them online and we'll ship them anywhere in the U.S.",
+      a: "Online only — order them here and we'll ship them to you anywhere in Chicago (or anywhere else in the U.S.). You won't find them in shops.",
     },
+    ...(allStores.length > 0
+      ? [
+          {
+            q: "Where can I find Tom Foolery chocolate in Chicago?",
+            a: `Our chocolate bars are on the shelves at ${listNames(allStores.map((s) => s.name))}. Selection varies by shop, so call ahead if you're after a particular flavor.`,
+          },
+        ]
+      : []),
     {
       q: "Are the caramels really made with Malört?",
       a: "Yes. They're gooey caramels infused with Malört, Chicago's famously bitter signature shot. Bitter, sweet, a little bit of a dare.",
@@ -119,15 +124,15 @@ export default async function ChicagoPage() {
           Malört Caramels, From Chicago With Love (and Bitterness)
         </Headline>
         <BodyText size="lg" className="max-w-2xl text-fg/80">
-          Chicago&rsquo;s most divisive shot, folded into a gooey, handmade caramel. Grab a box
-          at a neighborhood shop, or have it shipped straight to your door.
+          Chicago&rsquo;s most divisive shot, folded into a gooey, handmade caramel. Sold online
+          only, and shipped straight to your door.
         </BodyText>
         <div className="flex flex-wrap justify-center gap-fluid-sm pt-fluid-xs">
           <Link href={MALORT_PATH} className={buttonClasses("primary")}>
             Shop Malört Caramels
           </Link>
           <a href="#chicago-shops" className={buttonClasses("secondary")}>
-            Find a Chicago Shop
+            Find Our Bars in Chicago
           </a>
         </div>
       </section>
@@ -158,6 +163,7 @@ export default async function ChicagoPage() {
           <ul className="list-disc pl-5 font-sans text-fg/80">
             <li>Handcrafted in small batches in Chicago</li>
             <li>Comes in a 4-count or 8-count box</li>
+            <li>Sold online only, shipped anywhere in the U.S.</li>
             <li>A gift any Chicagoan (or Chicago transplant) will get</li>
           </ul>
           {priceFrom && (
@@ -185,8 +191,8 @@ export default async function ChicagoPage() {
             Chicago Shops That Carry Tom Foolery
           </Headline>
           <BodyText className="max-w-xl text-fg/80">
-            Every shop here has restocked in the last few months. Selection varies, so call ahead
-            if you&rsquo;re hunting for something specific.
+            Our chocolate bars are on the shelves at these Chicagoland shops, every one restocked
+            in the last few months. (The Malört caramels are online only.)
           </BodyText>
         </div>
 
