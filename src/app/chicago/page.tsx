@@ -202,15 +202,28 @@ export default async function ChicagoPage() {
         <Headline as="h2" size="sm">
           Made by Chicago, for Chicago
         </Headline>
+        {/* History: WTTW Chicago Stories, "Candy Capital" (wttw.com), and the
+            City of Chicago landmark report on the Mars factory. */}
         <BodyText className="text-fg/80">
-          This city taught America how to make candy. It was the candy capital of the world, and
-          we haven&rsquo;t forgotten.
+          For much of the 20th century, Chicago was the candy capital of the world. At one point
+          the city was home to more than a thousand candy companies, and by 1940 they were
+          turning out some 556 million pounds of candy a year. Cracker Jack, Snickers,
+          Lemonheads: all Chicago.
         </BodyText>
         <BodyText className="text-fg/80">
-          We make every bar here because we love it here. Buying from a Chicago maker keeps the
-          work, and the know-how, in the city.
+          It started small, in the kitchens of immigrant families. Emil Brach opened his Palace of
+          Sweets on North Avenue in 1904 with one kettle, then built a sprawling factory on the
+          West Side.
         </BodyText>
-        <BodyText className="text-fg/80">Thanks for keeping Chicago sweet.</BodyText>
+        <BodyText className="text-fg/80">
+          Then a lot of it left. Mergers and rising costs moved the big names out, and today
+          Brach&rsquo;s is made in Mexico.
+        </BodyText>
+        <BodyText className="text-fg/80">
+          So we make every bar on that same West Side, because we love it here. Buying from a
+          Chicago maker keeps the work, and the know-how, in the city. Thanks for keeping Chicago
+          sweet.
+        </BodyText>
       </section>
 
       {/* Malört feature */}
