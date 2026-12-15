@@ -17,6 +17,7 @@ const FOOTER_LINKS: Array<{ href: string; label: string; comingSoon?: boolean }>
   { href: "/faq", label: "FAQ", comingSoon: true },
   { href: "/wholesale", label: "Wholesale" },
   { href: "/find-us", label: "Where to Find Us" },
+  { href: "/chicago", label: "Chicago" },
   { href: "/gifting", label: "Gifting" },
   { href: "/press", label: "Press" },
   { href: "/contact", label: "Contact" },

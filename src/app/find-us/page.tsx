@@ -4,6 +4,7 @@ import { Preheader, Headline, BodyText } from "@/components/ui/typography";
 import { buttonClasses } from "@/components/ui/buttonClasses";
 import { StoreLocator } from "@/components/stockists/StoreLocator";
 import { getStockists } from "@/lib/stockists";
+import { CHICAGO_PATH } from "@/lib/chicago";
 
 const BODY =
   "Pop in your ZIP code to find the nearest shop with Tom Foolery on its shelves. Every one has restocked in the last few months.";
@@ -45,6 +46,17 @@ export default async function FindUsPage() {
       </div>
 
       <StoreLocator stockists={stockists} />
+
+      <p className="text-center font-sans text-sm text-fg/70">
+        Shopping in the city?{" "}
+        <Link
+          href={CHICAGO_PATH}
+          className="font-black text-fg underline decoration-tf-cinnamon decoration-2 underline-offset-4 hover:text-tf-cinnamon-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tf-cinnamon"
+        >
+          See our Chicago guide
+        </Link>{" "}
+        <span aria-hidden="true">&rarr;</span>
+      </p>
 
       <div className="flex flex-col items-center gap-fluid-sm border-t border-tf-black/15 pt-fluid-lg mt-fluid-md text-center">
         <BodyText className="max-w-md text-fg/80">

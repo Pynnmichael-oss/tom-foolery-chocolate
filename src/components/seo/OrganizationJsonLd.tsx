@@ -27,7 +27,10 @@ export function OrganizationJsonLd() {
         alternateName: ["Tom Foolery", "Tom Foolery Chocolate"],
         url: SITE_URL,
         logo: `${SITE_URL}/logos/icon-positive.png`,
+        // SITE_DESCRIPTION already says where it's made ("handcrafted in
+        // Chicago"); areaServed is where it sells — it ships nationwide.
         description: SITE_DESCRIPTION,
+        areaServed: "US",
         slogan: "Live a Little",
         address: {
           "@type": "PostalAddress",

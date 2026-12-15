@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import Link from "next/link";
 import { Preheader, Headline } from "@/components/ui/typography";
 import { AddToCartButton } from "./AddToCartButton";
 import { FindAShopNote } from "@/components/stockists/FindAShopNote";
@@ -12,6 +13,7 @@ import { formatMoney } from "@/lib/shopify/format";
 import { useProductPurchaseOptions } from "@/lib/hooks/useProductPurchaseOptions";
 import { trackViewItem } from "@/lib/analytics/ga";
 import type { Product } from "@/lib/shopify/types";
+import { CHICAGO_PATH, MALORT_HANDLE } from "@/lib/chicago";
 
 /** Client half of the PDP: gallery, variant selection, purchase-option
  * (one-time vs. selling plan) selection, and the sticky mobile add-to-cart
@@ -49,6 +51,18 @@ export function ProductDetail({ product }: { product: Product }) {
           </Headline>
           <p className="font-sans text-lg text-fg/80">{formatMoney(price)}</p>
           <ProductDescription product={product} />
+          {/* The Chicago landing page's own product; link back to it. */}
+          {product.handle === MALORT_HANDLE && (
+            <p className="-mt-fluid-xs font-sans text-sm text-fg/70">
+              <Link
+                href={CHICAGO_PATH}
+                className="font-black text-fg underline decoration-tf-cinnamon decoration-2 underline-offset-4 hover:text-tf-cinnamon-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tf-cinnamon"
+              >
+                Part of our Chicago lineup
+              </Link>{" "}
+              <span aria-hidden="true">&rarr;</span>
+            </p>
+          )}
           {product.allergens && (
             <p className="-mt-fluid-sm font-sans text-xs text-fg/60">{product.allergens}</p>
           )}
