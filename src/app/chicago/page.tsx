@@ -300,8 +300,8 @@ export default async function ChicagoPage() {
             Where to Find Our Bars Around Town
           </Headline>
           <BodyText className="max-w-xl text-fg/80">
-            Our bars are on the shelves at these Chicagoland shops. Selection varies, so call
-            ahead if you&rsquo;re after a particular flavor.
+            Find our bars at your favorite Chicagoland shops. Selection varies, so call ahead
+            if you&rsquo;re after a particular flavor.
           </BodyText>
         </div>
 
