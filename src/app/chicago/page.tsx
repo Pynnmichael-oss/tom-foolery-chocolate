@@ -52,12 +52,6 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: SHARE_TITLE, description: DESCRIPTION },
 };
 
-/** Sourced in the Chicago pride section's comment. */
-const CANDY_STATS = [
-  { value: "1,000+", label: "Chicago candy companies" },
-  { value: "556M", label: "Pounds of candy a year by 1940" },
-];
-
 const MALORT_POINTS = [
   "Handcrafted in small batches in Chicago",
   "Comes in a 4-count or 8-count box",
@@ -239,22 +233,6 @@ export default async function ChicagoPage() {
           </div>
           {/* History: WTTW Chicago Stories, "Candy Capital" (wttw.com), and the
               City of Chicago landmark report on the Mars factory. */}
-          <dl className="grid w-full max-w-3xl grid-cols-2 gap-fluid-sm">
-            {CANDY_STATS.map((stat) => (
-              <div
-                key={stat.value}
-                className="flex flex-col items-center gap-1 rounded-[4px] border-[1.5px] border-tf-white/30 px-fluid-sm py-fluid-md"
-              >
-                {/* dt before dd for valid markup; `order` shows the number first. */}
-                <dt className="order-2 font-sans text-sm font-black uppercase tracking-[0.075em]">
-                  {stat.label}
-                </dt>
-                <dd className="order-1 font-display text-[clamp(2.25rem,1.5rem+3.5vw,5rem)] font-semibold leading-none text-tf-turmeric">
-                  {stat.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
           <div className="flex max-w-3xl flex-col gap-fluid-sm text-tf-white/85">
             <BodyText>
               For much of the 20th century, Chicago was the candy capital of the world. At one
