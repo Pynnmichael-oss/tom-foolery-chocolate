@@ -200,19 +200,17 @@ export default async function ChicagoPage() {
       <section className="mx-auto flex w-full max-w-3xl flex-col items-center gap-fluid-sm px-fluid-md py-fluid-lg text-center">
         <Preheader size="sm">Chicago Pride</Preheader>
         <Headline as="h2" size="sm">
-          Bringing Back the Candy Capital
+          Made by Chicago, for Chicago
         </Headline>
         <BodyText className="text-fg/80">
-          Chicago was once the candy capital of the world. The sweets the whole country grew up
-          on were made right here.
+          This city taught America how to make candy. It was the candy capital of the world, and
+          we haven&rsquo;t forgotten.
         </BodyText>
         <BodyText className="text-fg/80">
-          We&rsquo;re proud to be from this city, and we want to give back to it. Every bar we
-          make here is a small vote for bringing candy-making back to the town that did it best.
+          We make every bar here because we love it here. Buying from a Chicago maker keeps the
+          work, and the know-how, in the city.
         </BodyText>
-        <BodyText className="text-fg/80">
-          Support local. Eat chocolate. It&rsquo;s the easiest way we know to love Chicago.
-        </BodyText>
+        <BodyText className="text-fg/80">Thanks for keeping Chicago sweet.</BodyText>
       </section>
 
       {/* Malört feature */}
