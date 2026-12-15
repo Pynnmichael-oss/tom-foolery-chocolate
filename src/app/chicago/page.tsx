@@ -150,7 +150,7 @@ export default async function ChicagoPage() {
     },
     {
       q: "Is Tom Foolery made in Chicago?",
-      a: "Yes — every bar and caramel is handcrafted in small batches in Chicago, with 100% real chocolate.",
+      a: "Yes, every bar and caramel is handcrafted in small batches in Chicago, with 100% real chocolate.",
     },
     {
       q: "Can I send Tom Foolery to someone outside Chicago?",
@@ -194,6 +194,25 @@ export default async function ChicagoPage() {
             Find Us Around Town
           </a>
         </div>
+      </section>
+
+      {/* Chicago pride */}
+      <section className="mx-auto flex w-full max-w-3xl flex-col items-center gap-fluid-sm px-fluid-md py-fluid-lg text-center">
+        <Preheader size="sm">Chicago Pride</Preheader>
+        <Headline as="h2" size="sm">
+          Bringing Back the Candy Capital
+        </Headline>
+        <BodyText className="text-fg/80">
+          Chicago was once the candy capital of the world. The sweets the whole country grew up
+          on were made right here.
+        </BodyText>
+        <BodyText className="text-fg/80">
+          We&rsquo;re proud to be from this city, and we want to give back to it. Every bar we
+          make here is a small vote for bringing candy-making back to the town that did it best.
+        </BodyText>
+        <BodyText className="text-fg/80">
+          Support local. Eat chocolate. It&rsquo;s the easiest way we know to love Chicago.
+        </BodyText>
       </section>
 
       {/* Malört feature */}
