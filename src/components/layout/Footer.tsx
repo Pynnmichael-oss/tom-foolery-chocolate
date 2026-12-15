@@ -12,15 +12,20 @@ import type { ShopPolicies } from "@/lib/shopify/types";
 const SHOW_COMING_SOON = false;
 
 const FOOTER_LINKS: Array<{ href: string; label: string; comingSoon?: boolean }> = [
-  { href: "/", label: "Home" },
   { href: "/story", label: "Story" },
   { href: "/faq", label: "FAQ", comingSoon: true },
   { href: "/wholesale", label: "Wholesale" },
   { href: "/find-us", label: "Where to Find Us" },
-  { href: "/chicago", label: "Chicago" },
   { href: "/gifting", label: "Gifting" },
   { href: "/press", label: "Press" },
   { href: "/contact", label: "Contact" },
+];
+
+// Second tier: smaller links shown with the socials. Still a crawlable
+// link on every page (it's how /chicago gets sitewide internal links),
+// just quieter than the main row.
+const SECONDARY_LINKS: Array<{ href: string; label: string }> = [
+  { href: "/chicago", label: "Chicago" },
 ];
 
 // See src/app/{privacy,returns,shipping,terms}/page.tsx — each 404s on
@@ -81,6 +86,11 @@ export async function Footer() {
         </nav>
 
         <div className="flex flex-wrap items-center justify-center gap-fluid-md">
+          {SECONDARY_LINKS.map((link) => (
+            <a key={link.label} href={link.href} className={SOCIAL_LINK_CLASS}>
+              {link.label}
+            </a>
+          ))}
           {SOCIAL_LINKS.filter((social) => social.href).map((social) => (
             <a
               key={social.label}
