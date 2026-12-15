@@ -207,22 +207,18 @@ export default async function ChicagoPage() {
         <BodyText className="text-fg/80">
           For much of the 20th century, Chicago was the candy capital of the world. At one point
           the city was home to more than a thousand candy companies, and by 1940 they were
-          turning out some 556 million pounds of candy a year. Cracker Jack, Snickers,
-          Lemonheads: all Chicago.
+          turning out some 556 million pounds of candy a year.
         </BodyText>
         <BodyText className="text-fg/80">
-          It started small, in the kitchens of immigrant families. Emil Brach opened his Palace of
-          Sweets on North Avenue in 1904 with one kettle, then built a sprawling factory on the
-          West Side.
+          Many of your childhood favorites &mdash; Cracker Jack, Snickers, Lemonheads &mdash; all
+          used to be made in Chicago. However, over the decades, for a variety of reasons, many of
+          these brands left the city.
         </BodyText>
         <BodyText className="text-fg/80">
-          Then a lot of it left. Mergers and rising costs moved the big names out, and today
-          Brach&rsquo;s is made in Mexico.
-        </BodyText>
-        <BodyText className="text-fg/80">
-          So we make every bar on that same West Side, because we love it here. Buying from a
-          Chicago maker keeps the work, and the know-how, in the city. Thanks for keeping Chicago
-          sweet.
+          We are on a mission to reboot that industry and reclaim Chicago&rsquo;s role as the Candy
+          Capital of the world. We make every bar right here in the city, because we believe there
+          is no greater city in the world. You can do your part by buying local. Thanks for your
+          help in keeping Chicago sweet.
         </BodyText>
       </section>
 
