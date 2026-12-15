@@ -232,8 +232,9 @@ export default async function ChicagoPage() {
             </Headline>
           </div>
           {/* History: WTTW Chicago Stories, "Candy Capital"
-              (wttw.com/chicago-stories/candy-capital), and Food Dive on the
-              2024 closing of Mars's Galewood plant. */}
+              (wttw.com/chicago-stories/candy-capital); the City of Chicago's
+              Mars Candy Factory landmark report (Snickers, 3 Musketeers,
+              Curtiss, Cracker Jack); Food Dive on the 2024 plant closing. */}
           <div className="flex max-w-3xl flex-col gap-fluid-sm text-tf-white/85">
             <BodyText>
               For much of the 20th century, Chicago was the candy capital of the world. At its
@@ -241,9 +242,11 @@ export default async function ChicagoPage() {
               they were turning out about 556 million pounds of candy a year.
             </BodyText>
             <BodyText>
-              Plenty of childhood favorites were born or made here. Snickers rolled out of the
-              Mars factory on the West Side for nearly a century, until it closed in 2024. Over
-              the decades, one by one, a lot of that candy-making left the city.
+              Plenty of childhood favorites were born or made here. Snickers and 3 Musketeers
+              were invented at the Mars factory on the West Side, which made candy for nearly a
+              century until it closed in 2024. Baby Ruth and Butterfinger came from Chicago&rsquo;s
+              Curtiss Candy Company, and Cracker Jack got its start with a Chicago candy maker.
+              Over the decades, one by one, a lot of that candy-making left the city.
             </BodyText>
             <BodyText>
               We are on a mission to reboot that industry and reclaim Chicago&rsquo;s role as the
