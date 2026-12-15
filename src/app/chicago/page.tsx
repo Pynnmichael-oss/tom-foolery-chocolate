@@ -210,8 +210,8 @@ export default async function ChicagoPage() {
           turning out some 556 million pounds of candy a year.
         </BodyText>
         <BodyText className="text-fg/80">
-          Many of your childhood favorites &mdash; Cracker Jack, Snickers, Lemonheads &mdash; all
-          used to be made in Chicago. However, over the decades, for a variety of reasons, many of
+          Many of your childhood favorites, Cracker Jack, Snickers, Lemonheads, all used to be
+          made here. However, over the decades, for a variety of reasons, many of
           these brands left the city.
         </BodyText>
         <BodyText className="text-fg/80">
