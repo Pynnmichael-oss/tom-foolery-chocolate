@@ -17,3 +17,7 @@ export const MALORT_PATH = `/shop/${MALORT_HANDLE}`;
 export const CHICAGO_FEATURED_PRESS_URLS = [
   "https://blockclubchicago.org/2026/11/23/shop-local-2026-a-chicago-food-gift-guide/",
 ];
+
+/** Fallback alt for the Malört hero photo; Shopify's image alt is the source of truth. */
+export const MALORT_IMAGE_ALT =
+  "Malört caramel by Tom Foolery Chocolates, one whole and one cut open to show the soft caramel center";

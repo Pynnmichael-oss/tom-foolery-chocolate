@@ -13,7 +13,13 @@ import { getChicagoStockists, type StockistGroup } from "@/lib/stockists";
 import { getPressMentions } from "@/lib/press";
 import { getProduct } from "@/lib/shopify/queries";
 import { formatMoney, shopifyImageAtWidth } from "@/lib/shopify/format";
-import { CHICAGO_FEATURED_PRESS_URLS, CHICAGO_PATH, MALORT_HANDLE, MALORT_PATH } from "@/lib/chicago";
+import {
+  CHICAGO_FEATURED_PRESS_URLS,
+  CHICAGO_PATH,
+  MALORT_HANDLE,
+  MALORT_IMAGE_ALT,
+  MALORT_PATH,
+} from "@/lib/chicago";
 import { BASE_OPEN_GRAPH, DEFAULT_OG_IMAGE } from "@/lib/site";
 
 /** Written in full (`absolute`): the root layout's "— Tom Foolery
@@ -196,7 +202,7 @@ export default async function ChicagoPage() {
           <div className="relative aspect-square overflow-hidden rounded-[4px] border-[1.5px] border-tf-black">
             <Image
               src={shopifyImageAtWidth(image, 1200).url}
-              alt={image.altText || "Tom Foolery chocolates"}
+              alt={image.altText || MALORT_IMAGE_ALT}
               fill
               sizes="(min-width: 768px) 50vw, 100vw"
               className="object-cover"
@@ -239,8 +245,8 @@ export default async function ChicagoPage() {
           Made Here, On Purpose
         </Headline>
         <BodyText className="text-fg/80">
-          Tom Foolery is made in Chicago &mdash; every bar and caramel, in small batches, with
-          100% real chocolate.
+          Tom Foolery is made on Chicago&rsquo;s West Side &mdash; every bar and caramel, in
+          small batches, with 100% real chocolate.
         </BodyText>
         <BodyText className="text-fg/80">
           Chicago shows up in the flavors, too: Malört caramels for the brave, and bars built to
