@@ -242,11 +242,9 @@ export default async function ChicagoPage() {
               they were turning out about 556 million pounds of candy a year.
             </BodyText>
             <BodyText>
-              Plenty of childhood favorites were born or made here. Snickers and 3 Musketeers
-              were invented at the Mars factory on the West Side, which made candy for nearly a
-              century until it closed in 2024. Baby Ruth and Butterfinger came from Chicago&rsquo;s
-              Curtiss Candy Company, and Cracker Jack got its start with a Chicago candy maker.
-              Over the decades, one by one, a lot of that candy-making left the city.
+              Many of your childhood favorites, Snickers, 3 Musketeers, Baby Ruth, Butterfinger,
+              Cracker Jack, all used to be made here. However, over the decades, for a variety of
+              reasons, many of these brands left the city.
             </BodyText>
             <BodyText>
               We are on a mission to reboot that industry and reclaim Chicago&rsquo;s role as the
