@@ -208,7 +208,7 @@ export default async function ChicagoPage() {
           <Preheader>Chicago Made</Preheader>
           <ChicagoStarRow starClassName="h-7 w-7 sm:h-9 sm:w-9" />
           <Headline as="h1" size="lg">
-            Chocolate Made in Chicago
+            Chicago&rsquo;s Own Chocolate Maker
           </Headline>
           <BodyText size="lg" className="max-w-2xl text-fg/80">
             From small-batch chocolate bars to Chicago&rsquo;s most divisive shot in caramel form,
