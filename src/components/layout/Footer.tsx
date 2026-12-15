@@ -24,7 +24,7 @@ const FOOTER_LINKS: Array<{ href: string; label: string; comingSoon?: boolean }>
 // links on every page (it's how /chicago gets sitewide internal links),
 // just quieter than the main row.
 const SECONDARY_LINKS: Array<{ href: string; label: string }> = [
-  { href: "/chicago", label: "Chicago" },
+  { href: "/chicago", label: "Chicago Pride" },
   { href: "/press", label: "Press" },
 ];
 
