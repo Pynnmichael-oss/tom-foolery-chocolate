@@ -9,6 +9,14 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { ProductJsonLd } from "@/components/seo/ProductJsonLd";
 import { StockistListJsonLd } from "@/components/seo/StockistListJsonLd";
 import { OutletMark } from "@/components/press/OutletMark";
+import { TextureBackground } from "@/components/ui/TextureBackground";
+import {
+  ChicagoMadeBadge,
+  ChicagoStar,
+  ChicagoStarRow,
+  ChicagoTicker,
+  FlagStripe,
+} from "@/components/chicago/ChicagoMotifs";
 import { getChicagoStockists, type StockistGroup } from "@/lib/stockists";
 import { getPressMentions } from "@/lib/press";
 import { getProduct } from "@/lib/shopify/queries";
@@ -45,6 +53,18 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: SHARE_TITLE, description: DESCRIPTION },
 };
 
+/** Sourced in the Chicago pride section's comment. */
+const CANDY_STATS = [
+  { value: "1,000+", label: "Chicago candy companies" },
+  { value: "556M", label: "Pounds of candy a year by 1940" },
+];
+
+const MALORT_POINTS = [
+  "Handcrafted in small batches in Chicago",
+  "Comes in a 4-count or 8-count box",
+  "A gift any Chicagoan (or Chicago transplant) will get",
+];
+
 // Same cadence as /find-us — keep equal to SHEET_REVALIDATE_SECONDS in
 // src/lib/stockists/sheet.ts (route segment config has to be a literal).
 export const revalidate = 3600;
@@ -59,8 +79,11 @@ function listNames(names: string[]): string {
  * rather than headings — the neighborhood is the heading that matters. */
 function GroupBlock({ group }: { group: StockistGroup }) {
   return (
-    <div className="mb-fluid-md break-inside-avoid border-t-[1.5px] border-tf-black pt-fluid-xs">
-      <h4 className="mb-fluid-xs font-display text-2xl font-semibold text-tf-black">{group.name}</h4>
+    <div className="mb-fluid-md break-inside-avoid border-t-4 border-tf-juniper pt-fluid-xs">
+      <h4 className="mb-fluid-xs flex items-center gap-2 font-display text-2xl font-semibold text-tf-black">
+        <ChicagoStar className="h-4 w-4 shrink-0 text-tf-cinnamon" />
+        {group.name}
+      </h4>
       <ul className="flex flex-col gap-fluid-sm">
         {group.stores.map((store) => (
           <li key={store.id}>
@@ -176,68 +199,129 @@ export default async function ChicagoPage() {
         }}
       />
 
-      {/* Hero */}
-      <section className="mx-auto flex w-full max-w-4xl flex-col items-center gap-fluid-sm px-fluid-md pt-fluid-lg pb-fluid-md text-center">
-        <Preheader>Made in Chicago</Preheader>
-        <Headline as="h1" size="md">
-          Chocolate Made in Chicago (Bitterness Optional)
-        </Headline>
-        <BodyText size="lg" className="max-w-2xl text-fg/80">
-          Small-batch bars and Chicago&rsquo;s most divisive shot, folded into a caramel. Grab
-          them around town or ship them anywhere.
-        </BodyText>
-        <div className="flex flex-wrap justify-center gap-fluid-sm pt-fluid-xs">
-          <Link href="/shop" className={buttonClasses("primary")}>
-            Shop Chicago Chocolate
-          </Link>
-          <a href="#chicago-shops" className={buttonClasses("secondary")}>
-            Find Us Around Town
-          </a>
+      {/* Hero, laid out like the Chicago flag: a light-blue stripe, the
+          four red stars, and a second stripe (the ticker) below. */}
+      <section className="relative w-full overflow-hidden">
+        <FlagStripe />
+        <ChicagoStar className="pointer-events-none absolute -left-16 top-1/3 hidden h-56 w-56 text-tf-juniper/40 md:block" />
+        <ChicagoStar className="pointer-events-none absolute -right-14 bottom-6 hidden h-44 w-44 text-tf-rose/50 md:block" />
+        <div className="relative mx-auto flex w-full max-w-4xl flex-col items-center gap-fluid-sm px-fluid-md py-fluid-xl text-center">
+          <Preheader>Chicago Made</Preheader>
+          <ChicagoStarRow starClassName="h-7 w-7 sm:h-9 sm:w-9" />
+          <Headline as="h1" size="lg">
+            Chocolate Made in Chicago
+          </Headline>
+          <BodyText size="lg" className="max-w-2xl text-fg/80">
+            From small-batch chocolate bars to Chicago&rsquo;s most divisive shot in caramel form,
+            we are proud to be Chicago Made. Grab them around town or ship them anywhere.
+          </BodyText>
+          <div className="flex flex-wrap justify-center gap-fluid-sm pt-fluid-xs">
+            <Link href="/shop" className={buttonClasses("primary")}>
+              Shop Chicago Chocolate
+            </Link>
+            <a href="#chicago-shops" className={buttonClasses("secondary")}>
+              Find Us Around Town
+            </a>
+          </div>
         </div>
       </section>
+      <ChicagoTicker />
 
       {/* Chicago pride */}
-      <section className="mx-auto flex w-full max-w-3xl flex-col items-center gap-fluid-sm px-fluid-md py-fluid-lg text-center">
-        <Preheader size="sm">Chicago Pride</Preheader>
-        <Headline as="h2" size="sm">
-          Made by Chicago, for Chicago
-        </Headline>
-        {/* History: WTTW Chicago Stories, "Candy Capital" (wttw.com), and the
-            City of Chicago landmark report on the Mars factory. */}
-        <BodyText className="text-fg/80">
-          For much of the 20th century, Chicago was the candy capital of the world. At one point
-          the city was home to more than a thousand candy companies, and by 1940 they were
-          turning out some 556 million pounds of candy a year.
-        </BodyText>
-        <BodyText className="text-fg/80">
-          Many of your childhood favorites, Cracker Jack, Snickers, Lemonheads, all used to be
-          made here. However, over the decades, for a variety of reasons, many of
-          these brands left the city.
-        </BodyText>
-        <BodyText className="text-fg/80">
-          We are on a mission to reboot that industry and reclaim Chicago&rsquo;s role as the Candy
-          Capital of the world. We make every bar right here in the city, because we believe there
-          is no greater city in the world. You can do your part by buying local. Thanks for your
-          help in keeping Chicago sweet.
-        </BodyText>
-      </section>
+      <TextureBackground color="black" className="relative w-full">
+        <section className="mx-auto flex w-full max-w-5xl flex-col items-center gap-fluid-md px-fluid-md py-fluid-xl text-center">
+          <ChicagoStarRow starClassName="h-5 w-5" />
+          <div className="flex flex-col items-center gap-fluid-xs">
+            <Preheader size="sm" className="text-tf-juniper">
+              Chicago Pride
+            </Preheader>
+            <Headline as="h2" size="md">
+              Made by Chicago, for Chicago
+            </Headline>
+          </div>
+          {/* History: WTTW Chicago Stories, "Candy Capital" (wttw.com), and the
+              City of Chicago landmark report on the Mars factory. */}
+          <dl className="grid w-full max-w-3xl grid-cols-2 gap-fluid-sm">
+            {CANDY_STATS.map((stat) => (
+              <div
+                key={stat.value}
+                className="flex flex-col items-center gap-1 rounded-[4px] border-[1.5px] border-tf-white/30 px-fluid-sm py-fluid-md"
+              >
+                {/* dt before dd for valid markup; `order` shows the number first. */}
+                <dt className="order-2 font-sans text-sm font-black uppercase tracking-[0.075em]">
+                  {stat.label}
+                </dt>
+                <dd className="order-1 font-display text-[clamp(2.25rem,1.5rem+3.5vw,5rem)] font-semibold leading-none text-tf-turmeric">
+                  {stat.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <div className="flex max-w-3xl flex-col gap-fluid-sm text-tf-white/85">
+            <BodyText>
+              For much of the 20th century, Chicago was the candy capital of the world. At one
+              point the city was home to more than a thousand candy companies, and by 1940 they
+              were turning out some 556 million pounds of candy a year.
+            </BodyText>
+            <BodyText>
+              Many of your childhood favorites, Cracker Jack, Snickers, Lemonheads, all used to be
+              made here. However, over the decades, for a variety of reasons, many of these brands
+              left the city.
+            </BodyText>
+            <BodyText>
+              We are on a mission to reboot that industry and reclaim Chicago&rsquo;s role as the
+              Candy Capital of the world. We make every bar right here in the city, because we
+              believe there is no greater city in the world. You can do your part by buying local.
+              Thanks for your help in keeping Chicago sweet.
+            </BodyText>
+          </div>
+          {featuredPress.length > 0 && (
+            <div className="flex w-full max-w-3xl flex-col items-center gap-fluid-xs rounded-[4px] bg-tf-white px-fluid-md py-fluid-sm text-tf-black">
+              <Preheader size="sm">As featured in</Preheader>
+              <ul className="flex flex-wrap justify-center gap-fluid-md">
+                {featuredPress.map((mention) => (
+                  <li key={mention.url}>
+                    <a
+                      href={mention.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex flex-col items-center gap-1 text-tf-black hover:text-tf-cinnamon-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tf-cinnamon"
+                    >
+                      <OutletMark outlet={mention.outlet} url={mention.url} logo={mention.logo} />
+                      <span className="font-sans text-sm text-fg/70 underline decoration-tf-cinnamon decoration-2 underline-offset-4">
+                        {mention.headline}
+                      </span>
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </section>
+      </TextureBackground>
 
       {/* Malört feature */}
-      <section className="mx-auto grid w-full max-w-6xl items-center gap-fluid-md px-fluid-md py-fluid-lg md:grid-cols-2">
+      <section className="mx-auto grid w-full max-w-6xl items-center gap-fluid-lg px-fluid-md py-fluid-xl md:grid-cols-2">
         {image && (
-          <div className="relative aspect-square overflow-hidden rounded-[4px] border-[1.5px] border-tf-black">
-            <Image
-              src={shopifyImageAtWidth(image, 1200).url}
-              alt={image.altText || MALORT_IMAGE_ALT}
-              fill
-              sizes="(min-width: 768px) 50vw, 100vw"
-              className="object-cover"
-            />
+          <div className="relative">
+            <div className="relative aspect-square overflow-hidden rounded-[4px] border-[1.5px] border-tf-black bg-tf-juniper">
+              <Image
+                src={shopifyImageAtWidth(image, 1200).url}
+                alt={image.altText || MALORT_IMAGE_ALT}
+                fill
+                sizes="(min-width: 768px) 50vw, 100vw"
+                className="object-cover"
+              />
+            </div>
+            <ChicagoMadeBadge className="absolute -right-3 -top-5 w-24 rotate-12 drop-shadow-sm sm:-right-6 sm:-top-8 sm:w-32" />
           </div>
         )}
         <div className={`flex flex-col gap-fluid-sm ${image ? "" : "md:col-span-2 items-center text-center"}`}>
-          <Preheader size="sm">The Chicago Original</Preheader>
-          <Headline as="h2" size="sm">
+          <Preheader size="sm" className="text-tf-cinnamon-strong">
+            The Chicago Original
+          </Preheader>
+          <Headline as="h2" size="md">
             Malört Caramels
           </Headline>
           <BodyText className="text-fg/80">
@@ -245,10 +329,13 @@ export default async function ChicagoPage() {
             infused with Chicago&rsquo;s signature shot, so the bitter bite meets something sweet.
             Bring a box to the party and watch who&rsquo;s brave enough.
           </BodyText>
-          <ul className="list-disc pl-5 font-sans text-fg/80">
-            <li>Handcrafted in small batches in Chicago</li>
-            <li>Comes in a 4-count or 8-count box</li>
-            <li>A gift any Chicagoan (or Chicago transplant) will get</li>
+          <ul className="flex flex-col gap-1 font-sans text-fg/80">
+            {MALORT_POINTS.map((point) => (
+              <li key={point} className="flex items-start gap-2">
+                <ChicagoStar className="mt-[0.3em] h-4 w-4 shrink-0 text-tf-cinnamon" />
+                <span>{point}</span>
+              </li>
+            ))}
           </ul>
           {priceFrom && (
             <p className="font-sans text-lg font-black text-tf-black">From {priceFrom}</p>
@@ -264,63 +351,14 @@ export default async function ChicagoPage() {
         </div>
       </section>
 
-      {/* Why Chicago */}
-      <section className="mx-auto flex w-full max-w-3xl flex-col items-center gap-fluid-sm px-fluid-md py-fluid-lg text-center">
-        <Preheader size="sm">Why Chicago</Preheader>
-        <Headline as="h2" size="sm">
-          Made Here, On Purpose
-        </Headline>
-        <BodyText className="text-fg/80">
-          Tom Foolery is made on Chicago&rsquo;s West Side &mdash; every bar and caramel, in
-          small batches, with 100% real chocolate.
-        </BodyText>
-        <BodyText className="text-fg/80">
-          Chicago shows up in the flavors, too: Malört caramels for the brave, and bars built to
-          be shared at whatever party you&rsquo;re headed to.
-        </BodyText>
-        <BodyText className="text-fg/80">
-          Sending Chicago out of town? We ship anywhere in the U.S., so a box of Malört caramels
-          or a Build Your Own bar set makes an easy &ldquo;greetings from Chicago&rdquo; gift.
-        </BodyText>
-        <div className="flex flex-wrap justify-center gap-fluid-sm pt-fluid-xs">
-          <Link href="/gifts/build" className={buttonClasses("primary")}>
-            Build a Gift Set
-          </Link>
-          <Link href="/gifting" className={buttonClasses("secondary")}>
-            Corporate &amp; Group Gifts
-          </Link>
-        </div>
-        {featuredPress.length > 0 && (
-          <div className="mt-fluid-sm flex flex-col items-center gap-fluid-xs border-t border-tf-black/15 pt-fluid-sm">
-            <Preheader size="sm">As featured in</Preheader>
-            <ul className="flex flex-wrap justify-center gap-fluid-md">
-              {featuredPress.map((mention) => (
-                <li key={mention.url}>
-                  <a
-                    href={mention.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex flex-col items-center gap-1 text-tf-black hover:text-tf-cinnamon-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tf-cinnamon"
-                  >
-                    <OutletMark outlet={mention.outlet} url={mention.url} logo={mention.logo} />
-                    <span className="font-sans text-sm text-fg/70 underline decoration-tf-cinnamon decoration-2 underline-offset-4">
-                      {mention.headline}
-                    </span>
-                    <span className="sr-only"> (opens in a new tab)</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-      </section>
-
       {/* Shops */}
+      <FlagStripe />
       <section
         id="chicago-shops"
-        className="mx-auto flex w-full max-w-6xl scroll-mt-24 flex-col gap-fluid-md px-fluid-md py-fluid-lg"
+        className="mx-auto flex w-full max-w-6xl scroll-mt-24 flex-col gap-fluid-md px-fluid-md py-fluid-xl"
       >
         <div className="flex flex-col items-center gap-fluid-xs text-center">
+          <ChicagoStarRow starClassName="h-5 w-5" className="mb-fluid-xs" />
           <Preheader>Where&rsquo;s Tom?</Preheader>
           <Headline as="h2" size="sm">
             Where to Find Our Bars Around Town
@@ -369,6 +407,7 @@ export default async function ChicagoPage() {
           </Link>
         </div>
       </section>
+      <FlagStripe />
     </main>
   );
 }
