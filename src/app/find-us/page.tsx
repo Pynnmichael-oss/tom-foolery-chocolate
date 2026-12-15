@@ -7,7 +7,7 @@ import { getStockists } from "@/lib/stockists";
 import { CHICAGO_PATH } from "@/lib/chicago";
 
 const BODY =
-  "Pop in your ZIP code to find the nearest shop with Tom Foolery on its shelves.";
+  "Pop in your ZIP code to find the nearest shop with Tom Foolery on its shelves. Selection varies, so call ahead if you're after a particular flavor.";
 
 export const metadata: Metadata = {
   title: "Where to Find Us",

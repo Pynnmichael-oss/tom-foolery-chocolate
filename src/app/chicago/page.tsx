@@ -202,7 +202,7 @@ export default async function ChicagoPage() {
           <Preheader>Chicago Made</Preheader>
           <ChicagoStarRow starClassName="h-7 w-7 sm:h-9 sm:w-9" />
           <Headline as="h1" size="lg">
-            Chicago&rsquo;s Own Chocolate Maker
+            Chicago&rsquo;s Own Chocolatier
           </Headline>
           <BodyText size="lg" className="max-w-2xl text-fg/80">
             From small-batch chocolate bars to Chicago&rsquo;s most divisive shot in caramel form,
@@ -231,22 +231,24 @@ export default async function ChicagoPage() {
               Made by Chicago, for Chicago
             </Headline>
           </div>
-          {/* History: WTTW Chicago Stories, "Candy Capital" (wttw.com), and the
-              City of Chicago landmark report on the Mars factory. */}
+          {/* History: WTTW Chicago Stories, "Candy Capital"
+              (wttw.com/chicago-stories/candy-capital); the City of Chicago's
+              Mars Candy Factory landmark report (Snickers, 3 Musketeers,
+              Curtiss, Cracker Jack); Food Dive on the 2024 plant closing. */}
           <div className="flex max-w-3xl flex-col gap-fluid-sm text-tf-white/85">
             <BodyText>
-              For much of the 20th century, Chicago was the candy capital of the world. At one
-              point the city was home to more than a thousand candy companies, and by 1940 they
-              were turning out some 556 million pounds of candy a year.
+              For much of the 20th century, Chicago was the candy capital of the world. At its
+              peak, around a hundred candy companies employed some 25,000 Chicagoans, and by 1940
+              they were turning out about 556 million pounds of candy a year.
             </BodyText>
             <BodyText>
-              Many of your childhood favorites, Cracker Jack, Snickers, Lemonheads, all used to be
-              made here. However, over the decades, for a variety of reasons, many of these brands
-              left the city.
+              Many of your childhood favorites, Snickers, 3 Musketeers, Baby Ruth, Butterfinger,
+              Cracker Jack, all used to be made here. However, over the decades, for a variety of
+              reasons, many of these brands left the city.
             </BodyText>
             <BodyText>
               We are on a mission to reboot that industry and reclaim Chicago&rsquo;s role as the
-              Candy Capital of the world. We make every bar right here in the city, because we
+              candy capital of the world. We make every bar right here in the city, because we
               believe there is no greater city in the world. You can do your part by buying local.
               Thanks for your help in keeping Chicago sweet.
             </BodyText>
