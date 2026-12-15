@@ -302,8 +302,7 @@ export default async function ChicagoPage() {
           </Headline>
           <BodyText className="text-fg/80">
             Every Chicagoan has a Malört story. These caramels are ours: soft, buttery caramel
-            infused with Chicago&rsquo;s signature shot, so the bitter bite meets something sweet.
-            Bring a box to the party and watch who&rsquo;s brave enough.
+            infused with Chicago&rsquo;s signature shot. Bring a box to the party and watch who&rsquo;s brave enough.
           </BodyText>
           <ul className="flex flex-col gap-1 font-sans text-fg/80">
             {MALORT_POINTS.map((point) => (
