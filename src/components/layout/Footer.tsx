@@ -17,15 +17,15 @@ const FOOTER_LINKS: Array<{ href: string; label: string; comingSoon?: boolean }>
   { href: "/wholesale", label: "Wholesale" },
   { href: "/find-us", label: "Where to Find Us" },
   { href: "/gifting", label: "Gifting" },
-  { href: "/press", label: "Press" },
   { href: "/contact", label: "Contact" },
 ];
 
-// Second tier: smaller links shown with the socials. Still a crawlable
-// link on every page (it's how /chicago gets sitewide internal links),
+// Second tier: smaller links shown with the socials. Still crawlable
+// links on every page (it's how /chicago gets sitewide internal links),
 // just quieter than the main row.
 const SECONDARY_LINKS: Array<{ href: string; label: string }> = [
   { href: "/chicago", label: "Chicago" },
+  { href: "/press", label: "Press" },
 ];
 
 // See src/app/{privacy,returns,shipping,terms}/page.tsx — each 404s on
