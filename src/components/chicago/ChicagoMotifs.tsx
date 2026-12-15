@@ -39,44 +39,6 @@ export function FlagStripe({ className = "" }: { className?: string }) {
   return <div aria-hidden="true" className={`h-3 w-full bg-tf-juniper sm:h-4 ${className}`} />;
 }
 
-const TICKER_ITEMS = [
-  "Chicago Made",
-  "Candy Capital of the World",
-  "Malört Caramels",
-  "Small Batch",
-  "West Side",
-  "Andersonville to Pilsen",
-  "Buy Local",
-];
-
-/**
- * A light-blue flag stripe that scrolls. Pure CSS (the `marquee` keyframe
- * in tailwind.config.ts); frozen under reduced motion.
- */
-export function ChicagoTicker({ className = "" }: { className?: string }) {
-  const run = (
-    <>
-      {TICKER_ITEMS.map((item) => (
-        <span key={item} className="flex items-center gap-fluid-sm px-fluid-sm">
-          <span>{item}</span>
-          <ChicagoStar className="h-3.5 w-3.5 text-tf-cinnamon" />
-        </span>
-      ))}
-    </>
-  );
-  return (
-    <div
-      aria-hidden="true"
-      className={`overflow-hidden whitespace-nowrap bg-tf-juniper py-fluid-xs text-tf-black ${className}`}
-    >
-      <div className="flex w-max animate-marquee font-sans text-[length:var(--fs-preheader)] font-black uppercase tracking-[0.075em] motion-reduce:animate-none">
-        <div className="flex">{run}</div>
-        <div className="flex">{run}</div>
-      </div>
-    </div>
-  );
-}
-
 /**
  * A round "Chicago Made" stamp: the words run around a star.
  * `id` keeps the text path unique if the badge appears twice on a page.

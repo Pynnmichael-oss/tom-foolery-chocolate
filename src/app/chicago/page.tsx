@@ -14,7 +14,6 @@ import {
   ChicagoMadeBadge,
   ChicagoStar,
   ChicagoStarRow,
-  ChicagoTicker,
   FlagStripe,
 } from "@/components/chicago/ChicagoMotifs";
 import { getChicagoStockists, type StockistGroup } from "@/lib/stockists";
@@ -199,8 +198,8 @@ export default async function ChicagoPage() {
         }}
       />
 
-      {/* Hero, laid out like the Chicago flag: a light-blue stripe, the
-          four red stars, and a second stripe (the ticker) below. */}
+      {/* Hero, laid out like the Chicago flag: a light-blue stripe and the
+          four red stars. */}
       <section className="relative w-full overflow-hidden">
         <FlagStripe />
         <ChicagoStar className="pointer-events-none absolute -left-16 top-1/3 hidden h-56 w-56 text-tf-juniper/40 md:block" />
@@ -225,7 +224,6 @@ export default async function ChicagoPage() {
           </div>
         </div>
       </section>
-      <ChicagoTicker />
 
       {/* Chicago pride */}
       <TextureBackground color="black" className="relative w-full">
