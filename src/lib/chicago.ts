@@ -15,6 +15,7 @@ export const MALORT_PATH = `/shop/${MALORT_HANDLE}`;
  * /press doesn't appear here on its own.
  */
 export const CHICAGO_FEATURED_PRESS_URLS = [
+  "https://www.chicagotribune.com/2026/12/19/malort-caramel-tom-foolery-chocolates/",
   "https://blockclubchicago.org/2026/11/23/shop-local-2026-a-chicago-food-gift-guide/",
 ];
 
