@@ -13,8 +13,6 @@ export interface PressMention {
   /** Optional outlet logo image URL from the sheet's Logo column. */
   logo?: string;
   featured: boolean;
-  /** Featured as the one large card above the others (Featured = Lead). */
-  lead?: boolean;
 }
 
 /** src/data/press.json, written by `npm run sync-press`. */

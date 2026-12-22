@@ -636,10 +636,10 @@ Google Sheet "Coverage" tab ──(published CSV, hourly)──▶ /press, llms.
 - **Columns** (matched by header name): Status (`Live` / `Draft` /
   `Hidden`, only Live shows), Date, Outlet, Headline, URL, Type (Article,
   Gift Guide, Podcast, Video, Award), Quote, Author, Featured (`Yes` pins
-  it to the top with its quote; `Lead` makes it the one large card above
-  the other featured ones, with a bigger logo), Logo (optional image link
+  it to the top with its quote), Logo (optional image link
   shown on the featured card, or a path to a logo saved in `public/`, such
-  as `/press/chicago-tribune.png`; blank uses the outlet site's icon via
+  as `/press/chicago-tribune.png`; a wide wordmark logo stands in for the
+  outlet name; blank uses the outlet site's icon via
   Google's favicon service). A row missing an outlet, headline, valid
   date or link is skipped.
 - **Connecting it:** File → Share → Publish to web → **Coverage** tab →

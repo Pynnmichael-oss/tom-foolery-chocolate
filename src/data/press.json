@@ -10,18 +10,6 @@
       "quote": "The business, still in its infancy, has been garnering attention for its quirky but not-too-snobby chocolate bar flavors and its infamous Malört Caramels.",
       "author": "Jane Miller",
       "logo": "/press/chicago-tribune.png",
-      "featured": true,
-      "lead": true
-    },
-    {
-      "date": "2026-11-23",
-      "outlet": "Block Club Chicago",
-      "headline": "Shop Local 2026: A Chicago Food Gift Guide",
-      "url": "https://blockclubchicago.org/2026/11/23/shop-local-2026-a-chicago-food-gift-guide/",
-      "type": "Gift Guide",
-      "quote": "The outside of the chocolate looks like a frosty igloo, and inside the chocolate shell is a hit of caramel.",
-      "author": "Jennifer Billock",
-      "logo": "https://i0.wp.com/bcc-newspack.s3.amazonaws.com/uploads/2023/07/cropped-BlockClubChicago_Logomark_Black-resized-1.png?fit=270%2C270&ssl=1",
       "featured": true
     },
     {
@@ -99,6 +87,17 @@
       "type": "Gift Guide",
       "quote": "Tom Foolery’s Waffle Cone Crunch bar combines milk chocolate with candied waffle cone pieces for a crisp, dessert-inspired bite.",
       "author": "Maggie Mauro",
+      "featured": false
+    },
+    {
+      "date": "2026-11-23",
+      "outlet": "Block Club Chicago",
+      "headline": "Shop Local 2026: A Chicago Food Gift Guide",
+      "url": "https://blockclubchicago.org/2026/11/23/shop-local-2026-a-chicago-food-gift-guide/",
+      "type": "Gift Guide",
+      "quote": "The outside of the chocolate looks like a frosty igloo, and inside the chocolate shell is a hit of caramel.",
+      "author": "Jennifer Billock",
+      "logo": "https://i0.wp.com/bcc-newspack.s3.amazonaws.com/uploads/2023/07/cropped-BlockClubChicago_Logomark_Black-resized-1.png?fit=270%2C270&ssl=1",
       "featured": false
     },
     {

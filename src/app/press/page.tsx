@@ -150,11 +150,8 @@ function pressJsonLd(mentions: PressMention[]): Record<string, unknown> {
  */
 export default async function PressPage() {
   const mentions = await getPressMentions();
-  const withQuote = mentions.filter((m) => m.featured && m.quote);
-  // One lead card at most, the first row marked Lead.
-  const lead = withQuote.find((m) => m.lead);
-  const featured = withQuote.filter((m) => m !== lead);
-  const rest = mentions.filter((m) => m !== lead && !featured.includes(m));
+  const featured = mentions.filter((m) => m.featured && m.quote);
+  const rest = mentions.filter((m) => !featured.includes(m));
 
   return (
     <main id="main-content">
@@ -195,30 +192,6 @@ export default async function PressPage() {
                 Press Coverage
               </Headline>
             </div>
-
-            {lead && (
-              <figure className="mx-auto flex w-full max-w-4xl flex-col gap-fluid-sm rounded-[4px] border-[1.5px] border-tf-black bg-tf-white px-fluid-lg py-fluid-md">
-                <OutletMark outlet={lead.outlet} url={lead.url} logo={lead.logo} large />
-                <blockquote cite={lead.url} className="font-display text-xl leading-snug md:text-2xl">
-                  &ldquo;{lead.quote}&rdquo;
-                </blockquote>
-                <figcaption className="font-sans text-sm text-fg/80 md:text-base">
-                  <a
-                    href={lead.url}
-                    target="_blank"
-                    rel="noopener"
-                    className="underline underline-offset-2 hover:text-tf-cinnamon-strong"
-                  >
-                    {lead.headline}
-                  </a>
-                  {lead.author ? ` · ${lead.author}` : ""}
-                  {" · "}
-                  <time dateTime={lead.date} className="whitespace-nowrap">
-                    {formatDate(lead.date)}
-                  </time>
-                </figcaption>
-              </figure>
-            )}
 
             {featured.length > 0 && (
               // Side by side, in the wider coverage container, so each
