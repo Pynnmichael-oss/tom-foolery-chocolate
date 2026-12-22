@@ -22,10 +22,13 @@ export function OutletMark({
   outlet,
   url,
   logo,
+  large = false,
 }: {
   outlet: string;
   url: string;
   logo?: string;
+  /** The lead card: a bigger logo, and no name beside a wordmark logo. */
+  large?: boolean;
 }) {
   const [logoFailed, setLogoFailed] = useState(false);
   const logoRef = useRef<HTMLImageElement>(null);
@@ -47,7 +50,9 @@ export function OutletMark({
           src={logo}
           alt=""
           onError={() => setLogoFailed(true)}
-          className="h-10 w-auto max-w-[8rem] shrink-0 rounded-[4px] object-contain"
+          className={`w-auto shrink-0 rounded-[4px] object-contain ${
+            large ? "h-8 max-w-[16rem] sm:h-10 sm:max-w-[20rem]" : "h-10 max-w-[8rem]"
+          }`}
         />
       ) : (
         <span className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-[4px] border border-tf-black/15 bg-tf-white">
@@ -55,7 +60,17 @@ export function OutletMark({
           <img src={faviconUrl(url)} alt="" width={28} height={28} className="size-7" />
         </span>
       )}
-      <span className="font-sans font-black uppercase tracking-[0.075em]">{outlet}</span>
+      {/* A wide logo on the lead card is the outlet's name already;
+          keep the name for screen readers. */}
+      <span
+        className={
+          large && showLogo
+            ? "sr-only"
+            : "font-sans font-black uppercase tracking-[0.075em]"
+        }
+      >
+        {outlet}
+      </span>
     </div>
   );
 }

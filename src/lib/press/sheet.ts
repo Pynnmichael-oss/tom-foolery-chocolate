@@ -20,8 +20,10 @@ import type { PressMention, PressType } from "./types";
  *             (blank or unrecognised = Article)
  *   Quote     optional, a short line from the piece to show on the page
  *   Author    optional, the writer or host
- *   Featured  Yes to pin it to the top with its quote
- *   Logo      optional, a link to the outlet's logo image, shown on its
+ *   Featured  Yes to pin it to the top with its quote; Lead to make it
+ *             the one large card above the other featured ones
+ *   Logo      optional, a link to the outlet's logo image (or a path to
+ *             one this site serves, like /press/chicago-tribune.png), shown on its
  *             featured card (blank, or a link that does not load as an image, = the outlet site's own icon)
  *
  * The published tab is public, so it must only hold what the page
@@ -107,7 +109,7 @@ function normalizeUrl(raw: string): string | null {
 const REQUIRED_COLUMNS = ["status", "date", "outlet", "headline", "url"];
 
 /**
- * Sheet rows → the coverage to show, featured first, then newest first.
+ * Sheet rows → the coverage to show: the lead, then featured, then newest first.
  * A row is left out unless its Status is Live and it has an outlet, a
  * headline, a readable date and a working link, so a half-filled row
  * can't put a broken entry on the page.
@@ -140,7 +142,11 @@ export function mentionsFromCsv(csv: string): PressMention[] {
 
     const quote = read(row, "quote").replace(/^["“”]+|["“”]+$/g, "");
     const author = read(row, "author");
-    const logo = normalizeUrl(read(row, "logo"));
+    const rawLogo = read(row, "logo");
+    // A path on this site (logos saved under public/) or an outside link.
+    const logo = /^\/[^/]/.test(rawLogo) ? rawLogo : normalizeUrl(rawLogo);
+    const featuredCell = read(row, "featured");
+    const lead = /^lead$/i.test(featuredCell);
     mentions.push({
       date,
       outlet,
@@ -150,11 +156,15 @@ export function mentionsFromCsv(csv: string): PressMention[] {
       ...(quote ? { quote } : {}),
       ...(author ? { author } : {}),
       ...(logo ? { logo } : {}),
-      featured: /^(y|yes|true|x|1)$/i.test(read(row, "featured")),
+      featured: lead || /^(y|yes|true|x|1)$/i.test(featuredCell),
+      ...(lead ? { lead } : {}),
     });
   }
 
   return mentions.sort(
-    (a, b) => Number(b.featured) - Number(a.featured) || b.date.localeCompare(a.date)
+    (a, b) =>
+      Number(Boolean(b.lead)) - Number(Boolean(a.lead)) ||
+      Number(b.featured) - Number(a.featured) ||
+      b.date.localeCompare(a.date)
   );
 }
