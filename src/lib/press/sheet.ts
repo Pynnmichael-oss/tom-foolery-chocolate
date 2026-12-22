@@ -21,7 +21,8 @@ import type { PressMention, PressType } from "./types";
  *   Quote     optional, a short line from the piece to show on the page
  *   Author    optional, the writer or host
  *   Featured  Yes to pin it to the top with its quote
- *   Logo      optional, a link to the outlet's logo image, shown on its
+ *   Logo      optional, a link to the outlet's logo image (or a path to
+ *             one this site serves, like /press/chicago-tribune.png), shown on its
  *             featured card (blank, or a link that does not load as an image, = the outlet site's own icon)
  *
  * The published tab is public, so it must only hold what the page
@@ -140,7 +141,9 @@ export function mentionsFromCsv(csv: string): PressMention[] {
 
     const quote = read(row, "quote").replace(/^["“”]+|["“”]+$/g, "");
     const author = read(row, "author");
-    const logo = normalizeUrl(read(row, "logo"));
+    const rawLogo = read(row, "logo");
+    // A path on this site (logos saved under public/) or an outside link.
+    const logo = /^\/[^/]/.test(rawLogo) ? rawLogo : normalizeUrl(rawLogo);
     mentions.push({
       date,
       outlet,

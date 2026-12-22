@@ -15,6 +15,10 @@ function faviconUrl(articleUrl: string): string {
  * when there is none, or when the Logo link doesn't load (a pasted page
  * link instead of an image, or an image the outlet has since moved).
  *
+ * A wide logo (a wordmark, like the Chicago Tribune's) already spells the
+ * outlet's name, so it gets more room and the name is kept for screen
+ * readers only.
+ *
  * Plain <img>, not next/image: the sources are arbitrary outside hosts
  * that can't all be listed in next.config's remotePatterns.
  */
@@ -28,14 +32,20 @@ export function OutletMark({
   logo?: string;
 }) {
   const [logoFailed, setLogoFailed] = useState(false);
+  const [wordmark, setWordmark] = useState(false);
   const logoRef = useRef<HTMLImageElement>(null);
   const showLogo = Boolean(logo) && !logoFailed;
 
-  // An image that failed before hydration never fires onError for React,
-  // so check once on mount as well.
+  const measure = (img: HTMLImageElement) => {
+    if (img.naturalWidth === 0) setLogoFailed(true);
+    else setWordmark(img.naturalWidth / img.naturalHeight > 2.5);
+  };
+
+  // An image that loaded or failed before hydration never fires onLoad or
+  // onError for React, so check once on mount as well.
   useEffect(() => {
     const img = logoRef.current;
-    if (img && img.complete && img.naturalWidth === 0) setLogoFailed(true);
+    if (img?.complete) measure(img);
   }, []);
 
   return (
@@ -46,8 +56,11 @@ export function OutletMark({
           ref={logoRef}
           src={logo}
           alt=""
+          onLoad={(e) => measure(e.currentTarget)}
           onError={() => setLogoFailed(true)}
-          className="h-10 w-auto max-w-[8rem] shrink-0 rounded-[4px] object-contain"
+          className={`w-auto shrink-0 rounded-[4px] object-contain ${
+            wordmark ? "h-8 max-w-[16rem]" : "h-10 max-w-[8rem]"
+          }`}
         />
       ) : (
         <span className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-[4px] border border-tf-black/15 bg-tf-white">
@@ -55,7 +68,13 @@ export function OutletMark({
           <img src={faviconUrl(url)} alt="" width={28} height={28} className="size-7" />
         </span>
       )}
-      <span className="font-sans font-black uppercase tracking-[0.075em]">{outlet}</span>
+      <span
+        className={
+          showLogo && wordmark ? "sr-only" : "font-sans font-black uppercase tracking-[0.075em]"
+        }
+      >
+        {outlet}
+      </span>
     </div>
   );
 }
