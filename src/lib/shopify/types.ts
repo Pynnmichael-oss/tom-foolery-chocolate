@@ -86,6 +86,10 @@ export interface Product {
    * allowing a one-time purchase). */
   requiresSellingPlan: boolean;
   sellingPlanGroups: SellingPlanGroup[];
+  /** One-line card copy (`custom.short_description` metafield), shown
+   * under the title on /shop and collection cards. `null` when not filled
+   * in — cards then use the opening of `description`. */
+  shortDescription?: string | null;
   /** Full ingredient list (`custom.ingredients` metafield), shown in a
    * collapsed disclosure on the PDP. `null` when not filled in. */
   ingredients?: string | null;

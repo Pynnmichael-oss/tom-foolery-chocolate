@@ -1,4 +1,4 @@
-import type { Money, SellingPlanPriceAdjustment } from "./types";
+import type { Money, Product, SellingPlanPriceAdjustment } from "./types";
 
 export function formatMoney({ amount, currencyCode }: Money): string {
   const value = Number(amount);
@@ -54,4 +54,23 @@ export function shopifyImageAtWidth(
   const height =
     image.width && image.height ? Math.round((image.height / image.width) * width) : undefined;
   return { url, width, height };
+}
+
+/**
+ * One-line blurb for a product card: the product's "Short description"
+ * field in Shopify when filled in, exactly as written. Otherwise the
+ * opening statement of its main description, so a new product is never
+ * blank. A leading question is kept along with the statement after it.
+ * A colon also ends the blurb, since that's where a description runs into
+ * a bulleted list (flattened in Shopify's plain-text field). Null when the
+ * product has neither.
+ */
+export function cardBlurb(
+  product: Pick<Product, "description" | "shortDescription">
+): string | null {
+  if (product.shortDescription) return product.shortDescription;
+  const text = product.description.replace(/\s+/g, " ").trim();
+  if (!text) return null;
+  const opening = text.match(/^.*?[.!:](?=\s|$)/)?.[0] ?? text;
+  return opening.replace(/:$/, ".");
 }
