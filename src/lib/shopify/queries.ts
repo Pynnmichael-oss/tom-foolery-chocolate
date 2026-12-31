@@ -44,6 +44,7 @@ const PRODUCT_FRAGMENT = `#graphql
       maxVariantPrice { amount currencyCode }
     }
     requiresSellingPlan
+    shortDescription: metafield(namespace: "custom", key: "short_description") { value }
     ingredients: metafield(namespace: "custom", key: "ingredients") { value }
     allergens: metafield(namespace: "custom", key: "allergens") { value }
     sellingPlanGroups(first: 5) {
@@ -317,6 +318,7 @@ interface RawProduct {
   requiresSellingPlan: boolean;
   ingredients?: { value: string } | null;
   allergens?: { value: string } | null;
+  shortDescription?: { value: string } | null;
   sellingPlanGroups: { nodes: RawSellingPlanGroup[] };
   variants: { nodes: RawVariant[] };
 }
@@ -467,6 +469,7 @@ function normalizeProduct(product: RawProduct): Product {
     variants: product.variants.nodes.map(normalizeVariant),
     requiresSellingPlan: product.requiresSellingPlan,
     sellingPlanGroups: product.sellingPlanGroups.nodes.map(normalizeSellingPlanGroup),
+    shortDescription: product.shortDescription?.value?.trim() || null,
     ingredients: product.ingredients?.value?.trim() || null,
     allergens: product.allergens?.value?.trim() || null,
   };
