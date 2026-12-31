@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { BrandVideo } from "@/components/media/BrandVideo";
 import { useHoverCapableDevice } from "@/lib/hooks/useHoverCapableDevice";
-import { priceRangeLabel } from "@/lib/shopify/format";
+import { priceRangeLabel, shortDescription } from "@/lib/shopify/format";
 import type { Product } from "@/lib/shopify/types";
 
 export interface ProductCardProps {
@@ -31,6 +31,7 @@ export interface ProductCardProps {
 export function ProductCard({ product, className = "", hoverVideo, priority = false }: ProductCardProps) {
   const image = product.images[0];
   const price = priceRangeLabel(product.priceRange);
+  const blurb = shortDescription(product.description);
 
   const isHoverCapable = useHoverCapableDevice();
   // `isHovering` drives opacity (the crossfade); `showVideoLayer` gates
@@ -122,6 +123,7 @@ export function ProductCard({ product, className = "", hoverVideo, priority = fa
       <h2 className="mt-fluid-sm font-display text-lg leading-tight text-fg sm:text-xl">
         {product.title}
       </h2>
+      {blurb && <p className="my-1 font-sans text-sm leading-snug text-fg/80">{blurb}</p>}
       <p className="font-sans text-fg/70">{price}</p>
     </Link>
   );

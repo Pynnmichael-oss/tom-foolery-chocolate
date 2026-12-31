@@ -55,3 +55,18 @@ export function shopifyImageAtWidth(
     image.width && image.height ? Math.round((image.height / image.width) * width) : undefined;
   return { url, width, height };
 }
+
+/**
+ * One-line blurb for a product card: the opening statement of the
+ * product's own Shopify description, so there's no second piece of copy to
+ * maintain. A leading question is kept along with the statement after it.
+ * A colon also ends the blurb, since that's where a description runs into
+ * a bulleted list (flattened in Shopify's plain-text field). Null when the
+ * product has no description.
+ */
+export function shortDescription(description: string): string | null {
+  const text = description.replace(/\s+/g, " ").trim();
+  if (!text) return null;
+  const opening = text.match(/^.*?[.!:](?=\s|$)/)?.[0] ?? text;
+  return opening.replace(/:$/, ".");
+}
